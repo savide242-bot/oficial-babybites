@@ -1,0 +1,19 @@
+# Raw large video
+video mp4.mov
+*.mov
+
+# Reference & temporary extraction files
+solids_club_page.html
+tsc_styles.css
+*.txt
+*.py
+preview_frame.jpg
+
+# Temporary directories
+frames/
+.system_generated/
+__pycache__/
+
+# OS files
+.DS_Store
+Thumbs.db

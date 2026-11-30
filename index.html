@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BabyBites™ — The #1 Smart Baby Food & Nutrition App (6–36 Months)</title>
+  <meta name="description" content="Discover 300+ pediatrician-approved recipes for 6–36 months, smart pantry recipe finder, 100 foods tracker, and weekly meal planner. Feeding your baby has never been easier.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cream: '#FAF7F2',
+              creamDark: '#F3EFE6',
+              mint: '#EAF5EE',
+              mintLight: '#F0FAF4',
+              mintBorder: '#D2EAD9',
+              green: '#1D6847',
+              greenHover: '#165237',
+              greenDark: '#113E2A',
+              coral: '#E76F51',
+              coralHover: '#D45D3F',
+              peach: '#F8B195',
+              dark: '#1A202C',
+              muted: '#4A5568'
+            }
+          },
+          fontFamily: {
+            serif: ['Lora', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          },
+          boxShadow: {
+            'phone': '0 25px 60px -15px rgba(29, 104, 71, 0.25), 0 0 0 12px #1E232A',
+            'card': '0 10px 30px -5px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.05)',
+            'card-hover': '0 20px 40px -10px rgba(29, 104, 71, 0.12), 0 0 0 1px rgba(29, 104, 71, 0.2)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Phone Mockup Frame */
+    .iphone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      border-radius: 48px;
+      padding: 11px;
+      background: #1e2229;
+      box-shadow: 0 25px 60px -12px rgba(23, 107, 75, 0.35), 0 0 0 2px #333a46, inset 0 0 0 2px rgba(255,255,255,0.1);
+    }
+    .iphone-screen {
+      position: relative;
+      width: 100%;
+      border-radius: 38px;
+      overflow: hidden;
+      background: #FAF7F2;
+      aspect-ratio: 1080 / 2336;
+    }
+    .iphone-notch {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 24px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+    }
+    .iphone-camera {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #141b2d;
+      box-shadow: inset 0 0 2px #304a7a;
+    }
+    
+    /* Subtle pulsing CTA highlight */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(29, 104, 71, 0.4); }
+      50% { box-shadow: 0 0 0 14px rgba(29, 104, 71, 0); }
+    }
+    .btn-pulse {
+      animation: pulseGlow 2.5s infinite;
+    }
+
+    /* Accordion transitions */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease-out, opacity 0.3s ease-out;
+      opacity: 0;
+    }
+    .accordion-content.open {
+      max-height: 500px;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-brand-cream text-brand-dark font-sans antialiased selection:bg-brand-mint selection:text-brand-greenDark">
+
+  <!-- 1. TOP ANNOUNCEMENT BAR -->
+  <aside aria-label="Announcement" class="bg-brand-green text-white text-xs sm:text-sm font-medium py-2.5 px-4 text-center sticky top-0 z-50 shadow-sm flex items-center justify-center gap-2">
+    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+    <span><strong>SPECIAL LAUNCH OFFER:</strong> Save $39 on Annual Membership Today • 15-Day Risk-Free Guarantee</span>
+  </aside>
+
+
+
+  <!-- 2. HERO SECTION (High Emotion + Instant Relief) -->
+  <section class="pt-10 sm:pt-16 pb-16 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-4xl mx-auto text-center">
+
+      <!-- Main Catchy Headline -->
+      <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-extrabold text-brand-dark tracking-tight leading-[1.15] mb-6">
+        Finding What to Make for Your Baby <br class="hidden sm:inline">
+        <span class="italic text-brand-green">Has Never Been Easier.</span>
+      </h1>
+
+      <!-- Subheadline directly targeting mental overload -->
+      <p class="text-base sm:text-xl text-brand-muted max-w-2xl mx-auto mb-10 leading-relaxed">
+        Choose your baby's age, pick a mealtime, or enter what's in your fridge. Discover pediatrician-approved, allergy-safe recipes in just a few taps. 
+        <strong class="text-brand-dark font-semibold">Less searching, zero stress, more joy at mealtimes.</strong>
+      </p>
+
+    </div>
+
+    <!-- 4. INTERACTIVE IPHONE VIDEO SHOWCASE -->
+    <div id="how-it-works" class="max-w-4xl mx-auto mt-2">
+      <div class="text-center mb-6">
+        <span class="text-xs font-bold tracking-widest text-brand-green uppercase">SEE HOW IT WORKS</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1 text-brand-dark">Discover How Easy Mealtimes Become</h2>
+        <p class="text-sm text-brand-muted mt-1">Watch 60 seconds inside BabyBites: real recipes, smart pantry formulation, and weekly meal planning.</p>
+      </div>
+
+      <div class="flex justify-center">
+        <!-- Mockup Smartphone -->
+        <div class="iphone-frame">
+          <div class="iphone-notch">
+            <div class="iphone-camera"></div>
+          </div>
+          <div class="iphone-screen shadow-inner">
+            <video 
+              id="appDemoVideo"
+              class="w-full h-full object-cover" 
+              src="babybites-demo.mp4" 
+              autoplay 
+              loop 
+              muted 
+              playsinline
+              preload="auto"
+              poster="assets/clean_recipe_library.png"
+              aria-label="BabyBites App Live Walkthrough"
+            >
+              Your browser does not support HTML5 video.
+            </video>
+
+            <!-- Video Overlay Control -->
+            <button 
+              id="videoPlayToggle"
+              onclick="toggleVideoPlay()" 
+              class="absolute bottom-4 right-4 bg-black/60 hover:bg-black/80 text-white rounded-full p-2.5 backdrop-blur-sm transition-all text-xs flex items-center gap-1 shadow-md"
+              title="Pause/Play"
+            >
+              <svg id="pauseIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+              <svg id="playIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Call-To-Action Box directly below Video -->
+      <div class="max-w-md mx-auto text-center mt-8">
+        <a href="https://pay.hotmart.com/W103431711O?off=33kcv3ti" target="_blank" rel="noopener noreferrer" class="btn-pulse inline-flex items-center justify-center w-full bg-brand-green hover:bg-brand-greenHover text-white text-sm sm:text-base font-bold py-4 px-4 sm:px-6 rounded-2xl shadow-lg transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap">
+          <span>Get Instant Access to BabyBites</span>
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 ml-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+        </a>
+        <div class="flex items-center justify-center gap-4 mt-3 text-xs text-brand-muted">
+          <span class="flex items-center gap-1">
+            <span class="font-bold text-brand-dark">$49.99 / year</span> (Save $39 today)
+          </span>
+          <span>•</span>
+          <span class="flex items-center gap-1 text-emerald-700 font-medium">
+            🛡️ 15-day money-back guarantee
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. PAIN VS SOLUTION SECTION (The "Instagram & Pinterest Trap") -->
+  <section class="py-16 bg-white border-y border-stone-200/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold tracking-widest text-brand-coral uppercase">THE DAILY STRUGGLE</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-1">
+          Stop Getting Lost in Saved Instagram Posts & Pinterest Boards
+        </h2>
+        <p class="text-brand-muted text-sm sm:text-base mt-3">
+          Feeding your baby shouldn't feel like a high-stress homework assignment every single evening.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        
+        <!-- The Old Way (Frustration) -->
+        <div class="bg-red-50/60 rounded-3xl p-6 sm:p-8 border border-red-100">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-10 h-10 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-xl font-bold">✕</span>
+            <h3 class="font-serif text-xl font-bold text-red-950">The Exhausting Way</h3>
+          </div>
+          <ul class="space-y-4 text-sm text-red-900/80">
+            <li class="flex items-start gap-3">
+              <span class="text-red-500 font-bold mt-0.5">✕</span>
+              <span><strong>Endless scrolling:</strong> Spending 30 minutes on TikTok or Instagram searching for recipes while your baby is already hungry and crying.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-red-500 font-bold mt-0.5">✕</span>
+              <span><strong>Exotic, impractical ingredients:</strong> Finding recipes that require ingredients you don't have, forcing last-minute supermarket runs.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-red-500 font-bold mt-0.5">✕</span>
+              <span><strong>Constant choking anxiety:</strong> Unclear instructions on how to cut foods safely for 6 months vs 9 months vs 12 months.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-red-500 font-bold mt-0.5">✕</span>
+              <span><strong>Forgotten food exposure:</strong> Losing track of which potential allergens you've introduced and when.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- The BabyBites Way (Relief) -->
+        <div class="bg-brand-mint/40 rounded-3xl p-6 sm:p-8 border border-brand-mintBorder">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-10 h-10 rounded-2xl bg-brand-green text-white flex items-center justify-center text-xl font-bold">✓</span>
+            <h3 class="font-serif text-xl font-bold text-brand-greenDark">The BabyBites Way</h3>
+          </div>
+          <ul class="space-y-4 text-sm text-brand-dark">
+            <li class="flex items-start gap-3">
+              <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+              <span><strong>Pantry Recipe Finder:</strong> Type 2 or 3 ingredients you have right now (e.g. oats, banana, egg), and get a pediatrician-approved meal in 3 seconds.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+              <span><strong>Exact age textures & cuts:</strong> Crystal-clear BLW cutting guides, puree stages, and portion sizes calibrated for your baby's exact age.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+              <span><strong>100 Foods Checklist:</strong> Easily record first tastes, allergies, and favorites to expand their palate and prevent picky eating early.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+              <span><strong>Aisle-Organized Grocery List:</strong> 1-click meal planning that automatically syncs items grouped by store section.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. APP FEATURES CAROUSEL -->
+  <section id="features" class="py-16 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold tracking-widest text-brand-green uppercase">INSIDE THE APP</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-2">
+        Explore the Key Features
+      </h2>
+      <p class="text-brand-muted text-xs sm:text-sm mt-2">
+        Swipe or click the arrows to discover how BabyBites simplifies everyday feeding.
+      </p>
+    </div>
+
+    <!-- Carousel Container -->
+    <div class="relative max-w-lg mx-auto">
+      
+      <!-- Slide Track -->
+      <div id="carouselWrapper" class="overflow-hidden rounded-3xl bg-white p-5 sm:p-7 shadow-card border border-stone-200/80">
+        <div id="carouselTrack" class="flex transition-transform duration-500 ease-out">
+          
+          <!-- Slide 1: 300+ Age-Adapted Recipes -->
+          <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
+            <span class="text-[11px] font-bold text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+              01 / 05 • Age-Adapted Recipes
+            </span>
+            <div class="max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden shadow-md border-2 border-stone-100 mb-4 bg-stone-50">
+              <img src="assets/feat_1_recipes.png" alt="300+ Age-Adapted Recipes" class="w-full h-auto object-cover" loading="lazy">
+            </div>
+            <h3 class="font-serif font-bold text-base sm:text-lg text-brand-dark">300+ Age-Adapted Recipes</h3>
+            <p class="text-xs sm:text-[13px] text-brand-muted max-w-md mt-1.5 leading-relaxed">
+              Eliminates the daily guesswork of what to prepare. Over 300 nutrient-dense, pediatrician-aligned recipes categorized by exact age stages (6–8m, 9–11m, 12m+), preparation time, and developmental textures.
+            </p>
+            <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200/60 px-3 py-1 rounded-full mt-3">
+              ✓ Zero meal repetition · Wholesome meals in 20 minutes or less
+            </span>
+          </div>
+
+          <!-- Slide 2: Meal Planner -->
+          <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
+            <span class="text-[11px] font-bold text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+              02 / 05 • Weekly Meal Planner
+            </span>
+            <div class="max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden shadow-md border-2 border-stone-100 mb-4 bg-stone-50">
+              <img src="assets/feat_2_planner.png" alt="Meal Planner" class="w-full h-auto object-cover" loading="lazy">
+            </div>
+            <h3 class="font-serif font-bold text-base sm:text-lg text-brand-dark">Meal Planner</h3>
+            <p class="text-xs sm:text-[13px] text-brand-muted max-w-md mt-1.5 leading-relaxed">
+              Removes the evening stress of wondering what to cook next. Effortlessly organize breakfasts, lunches, snacks, and dinners for the entire week and mark completed meals with a single tap.
+            </p>
+            <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200/60 px-3 py-1 rounded-full mt-3">
+              ✓ Saves up to 4+ hours of mental planning every single week
+            </span>
+          </div>
+
+          <!-- Slide 3: Smart Shopping List -->
+          <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
+            <span class="text-[11px] font-bold text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+              03 / 05 • Smart Grocery Shopping
+            </span>
+            <div class="max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden shadow-md border-2 border-stone-100 mb-4 bg-stone-50">
+              <img src="assets/feat_3_shopping.png" alt="Smart Shopping List" class="w-full h-auto object-cover" loading="lazy">
+            </div>
+            <h3 class="font-serif font-bold text-base sm:text-lg text-brand-dark">Smart Shopping List</h3>
+            <p class="text-xs sm:text-[13px] text-brand-muted max-w-md mt-1.5 leading-relaxed">
+              Puts an end to chaotic grocery runs and wasted baby produce. The app automatically compiles ingredients from your weekly recipes into an organized, category-sorted checklist ready for your cart.
+            </p>
+            <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200/60 px-3 py-1 rounded-full mt-3">
+              ✓ Automatic ingredient sync · Never forget an essential item again
+            </span>
+          </div>
+
+          <!-- Slide 4: Exclusive Moms Community -->
+          <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
+            <span class="text-[11px] font-bold text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+              04 / 05 • Moms Community
+            </span>
+            <div class="max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden shadow-md border-2 border-stone-100 mb-4 bg-stone-50">
+              <img src="assets/feat_4_community.png" alt="Exclusive Moms Community" class="w-full h-auto object-cover" loading="lazy">
+            </div>
+            <h3 class="font-serif font-bold text-base sm:text-lg text-brand-dark">Exclusive Moms Community</h3>
+            <p class="text-xs sm:text-[13px] text-brand-muted max-w-md mt-1.5 leading-relaxed">
+              You will never walk through early motherhood feeling isolated. A private, judgment-free social feed where mothers share meal photos, exchange authentic feeding tips, and celebrate every feeding milestone together.
+            </p>
+            <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200/60 px-3 py-1 rounded-full mt-3">
+              ✓ A safe, supportive, and compassionate circle of real mothers
+            </span>
+          </div>
+
+          <!-- Slide 5: Pantry Helper -->
+          <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
+            <span class="text-[11px] font-bold text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+              05 / 05 • Pantry Helper
+            </span>
+            <div class="max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden shadow-md border-2 border-stone-100 mb-4 bg-stone-50">
+              <img src="assets/feat_5_pantry.png" alt="Pantry Helper" class="w-full h-auto object-cover" loading="lazy">
+            </div>
+            <h3 class="font-serif font-bold text-base sm:text-lg text-brand-dark">Pantry Helper</h3>
+            <p class="text-xs sm:text-[13px] text-brand-muted max-w-md mt-1.5 leading-relaxed">
+              Rescues hectic evenings without making a supermarket run. Simply enter 2 or more ingredients already in your pantry or fridge, and BabyBites instantly reveals delicious, baby-safe meals you can cook right now.
+            </p>
+            <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200/60 px-3 py-1 rounded-full mt-3">
+              ✓ Make the most of what you have · Zero food waste
+            </span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button 
+        onclick="prevSlide()" 
+        class="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-brand-green shadow-lg border border-stone-200 flex items-center justify-center hover:bg-brand-mint transition-all focus:outline-none z-10"
+        aria-label="Previous Slide"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+      </button>
+
+      <button 
+        onclick="nextSlide()" 
+        class="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-brand-green shadow-lg border border-stone-200 flex items-center justify-center hover:bg-brand-mint transition-all focus:outline-none z-10"
+        aria-label="Next Slide"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+      </button>
+
+      <!-- Carousel Dots -->
+      <div class="flex items-center justify-center gap-2 mt-5">
+        <button onclick="goToSlide(0)" class="carousel-dot w-6 h-2.5 rounded-full bg-brand-green transition-all" aria-label="Slide 1"></button>
+        <button onclick="goToSlide(1)" class="carousel-dot w-2.5 h-2.5 rounded-full bg-stone-300 transition-all" aria-label="Slide 2"></button>
+        <button onclick="goToSlide(2)" class="carousel-dot w-2.5 h-2.5 rounded-full bg-stone-300 transition-all" aria-label="Slide 3"></button>
+        <button onclick="goToSlide(3)" class="carousel-dot w-2.5 h-2.5 rounded-full bg-stone-300 transition-all" aria-label="Slide 4"></button>
+        <button onclick="goToSlide(4)" class="carousel-dot w-2.5 h-2.5 rounded-full bg-stone-300 transition-all" aria-label="Slide 5"></button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. MORE THAN JUST RECIPES (6 PILLARS OF CONFIDENCE) -->
+  <section class="py-16 bg-brand-mint/30 border-y border-brand-mintBorder">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold tracking-widest text-brand-green uppercase">CONFIDENCE IN EVERY BITE</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-1">
+          More Than Just Recipes: Complete Peace of Mind
+        </h2>
+        <p class="text-brand-muted text-sm sm:text-base mt-2">
+          Every single recipe inside BabyBites gives you the exact details you need to prepare food safely.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40 transition-colors">
+          <h4 class="font-serif font-bold text-base sm:text-lg text-brand-dark">1 - Ingredients & Measures</h4>
+          <p class="text-brand-muted text-xs sm:text-[13px] mt-1.5 leading-relaxed">
+            Crystal-clear quantities displayed in both US customary (cups, tbsp) and metric units (grams, ml).
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40 transition-colors">
+          <h4 class="font-serif font-bold text-base sm:text-lg text-brand-dark">2 - Easy Step-by-Step Directions</h4>
+          <p class="text-brand-muted text-xs sm:text-[13px] mt-1.5 leading-relaxed">
+            Simple, numbered instructions that anyone can follow in 15 minutes or less. No culinary jargon.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40 transition-colors">
+          <h4 class="font-serif font-bold text-base sm:text-lg text-brand-dark">3 - Storage & Freezing Guides</h4>
+          <p class="text-brand-muted text-xs sm:text-[13px] mt-1.5 leading-relaxed">
+            Safe fridge storage limits (days), freezer tray tips, and safe reheating temperatures for baby.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40 transition-colors">
+          <h4 class="font-serif font-bold text-base sm:text-lg text-brand-dark">4 - Allergen Information</h4>
+          <p class="text-brand-muted text-xs sm:text-[13px] mt-1.5 leading-relaxed">
+            Explicit callouts for the top 9 common allergens (eggs, dairy, peanut, wheat, soy, tree nuts, fish, shellfish, sesame).
+          </p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40 transition-colors">
+          <h4 class="font-serif font-bold text-base sm:text-lg text-brand-dark">5 - Age Serving & BLW Cuts</h4>
+          <p class="text-brand-muted text-xs sm:text-[13px] mt-1.5 leading-relaxed">
+            Exact cutting instructions by age: finger strips for 6m, bite-sized cubes for 9m, and utensils for 12m+.
+          </p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40 transition-colors">
+          <h4 class="font-serif font-bold text-base sm:text-lg text-brand-dark">6 - Pediatrician Tips</h4>
+          <p class="text-brand-muted text-xs sm:text-[13px] mt-1.5 leading-relaxed">
+            Quick professional insights on nutrient pairing (like Vitamin C with Iron for optimal absorption).
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 8. EXCLUSIVE MOMS' COMMUNITY (MATCHING SOLIDS CLUB REFERENCE) -->
+  <section class="py-16 sm:py-24 bg-brand-mint/20 border-t border-stone-200/60 overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      
+      <!-- Top Tag -->
+      <span class="text-xs font-bold tracking-widest text-brand-green uppercase block">
+        EXCLUSIVE MOMS' COMMUNITY
+      </span>
+
+      <!-- Headline -->
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-dark mt-3 leading-tight">
+        You Don't Have to Navigate This Stage Alone. <br class="hidden sm:inline">
+        <span class="text-brand-green">You Belong Here.</span>
+      </h2>
+
+      <!-- Subtitle -->
+      <p class="text-brand-muted text-sm sm:text-base max-w-2xl mx-auto mt-4 leading-relaxed">
+        Join an exclusive space to share your questions, celebrate every little milestone, and exchange experiences with moms going through the same stage as you. Here, your voice matters.
+      </p>
+
+      <!-- 3 Checkpoints -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 mt-6 mb-12 text-xs sm:text-sm font-medium text-brand-dark">
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-emerald-100 text-brand-green flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+          <span>Share your baby's special moments</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-emerald-100 text-brand-green flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+          <span>Ask questions and exchange ideas</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-5 h-5 rounded-full bg-emerald-100 text-brand-green flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+          <span>Connect with moms on the same journey</span>
+        </div>
+      </div>
+
+      <!-- Centered Smartphone Mockup with Real Community Feed -->
+      <div class="flex justify-center">
+        <div class="iphone-frame shadow-2xl hover:scale-[1.01] transition-transform duration-300">
+          <div class="iphone-notch">
+            <div class="iphone-camera"></div>
+          </div>
+          <div class="iphone-screen">
+            <img 
+              src="assets/community_feed_emily.png" 
+              alt="BabyBites Exclusive Mothers Community Feed" 
+              class="w-full h-full object-cover"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 9. REAL MOM REVIEWS / WHATSAPP TESTIMONIALS CAROUSEL -->
+  <section id="reviews" class="py-16 sm:py-20 bg-white border-y border-stone-200/60">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-1">
+          Real Moms. Real Messages. Real Experiences.
+        </h2>
+        <p class="text-brand-muted text-xs sm:text-sm mt-2">
+          Real feedback from mothers using BabyBites in their daily routine.
+        </p>
+      </div>
+
+      <!-- Testimonials Carousel Container -->
+      <div class="relative max-w-md mx-auto">
+        
+        <!-- Track Wrapper -->
+        <div id="reviewsWrapper" class="overflow-hidden rounded-3xl bg-brand-cream/60 p-5 sm:p-7 shadow-card border border-stone-200/80">
+          <div id="reviewsTrack" class="flex transition-transform duration-500 ease-out">
+            
+            <!-- Slide 1 -->
+            <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
+              <span class="text-[11px] font-bold text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+                01 / 03
+              </span>
+              <div class="w-full rounded-2xl overflow-hidden shadow-md border border-stone-200 mb-4 bg-black">
+                <img src="assets/testimonial_1.png" alt="Real Mom Testimonial - BabyBites" class="w-full h-auto max-h-[460px] object-contain mx-auto" loading="lazy">
+              </div>
+              <p class="text-xs sm:text-[13px] text-stone-600 italic leading-relaxed max-w-sm">
+                "That's where the pantry helper comes in, very very helpful in creating recipes with what I have 🤗"
+              </p>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
+              <span class="text-[11px] font-bold text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+                02 / 03
+              </span>
+              <div class="w-full rounded-2xl overflow-hidden shadow-md border border-stone-200 mb-4 bg-black">
+                <img src="assets/testimonial_2.png" alt="Real Mom Testimonial - BabyBites" class="w-full h-auto max-h-[460px] object-contain mx-auto" loading="lazy">
+              </div>
+              <p class="text-xs sm:text-[13px] text-stone-600 italic leading-relaxed max-w-sm">
+                "I love the 100 Foods feature... You've made feeding time easier, and I'm so grateful I got to try it early! 💛"
+              </p>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
+              <span class="text-[11px] font-bold text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+                03 / 03
+              </span>
+              <div class="w-full rounded-2xl overflow-hidden shadow-md border border-stone-200 mb-4 bg-black">
+                <img src="assets/testimonial_3.png" alt="Real Mom Testimonial - BabyBites" class="w-full h-auto max-h-[460px] object-contain mx-auto" loading="lazy">
+              </div>
+              <p class="text-xs sm:text-[13px] text-stone-600 italic leading-relaxed max-w-sm">
+                "The app is amazing. I will try some recipe today :) Thanks so much"
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button 
+          onclick="prevReviewSlide()" 
+          class="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-brand-green shadow-lg border border-stone-200 flex items-center justify-center hover:bg-brand-mint transition-all focus:outline-none z-10"
+          aria-label="Previous Testimonial"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+
+        <button 
+          onclick="nextReviewSlide()" 
+          class="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-brand-green shadow-lg border border-stone-200 flex items-center justify-center hover:bg-brand-mint transition-all focus:outline-none z-10"
+          aria-label="Next Testimonial"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+
+        <!-- Carousel Dots -->
+        <div class="flex items-center justify-center gap-2 mt-5">
+          <button onclick="goToReviewSlide(0)" class="review-dot w-6 h-2.5 rounded-full bg-brand-green transition-all" aria-label="Review 1"></button>
+          <button onclick="goToReviewSlide(1)" class="review-dot w-2.5 h-2.5 rounded-full bg-stone-300 transition-all" aria-label="Review 2"></button>
+          <button onclick="goToReviewSlide(2)" class="review-dot w-2.5 h-2.5 rounded-full bg-stone-300 transition-all" aria-label="Review 3"></button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 10. HIGH CONVERTING PRICING OFFER STACK -->
+  <section id="pricing" class="py-20 max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold tracking-widest text-brand-green uppercase">YOUR MEMBERSHIP STARTS HERE</span>
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-dark mt-2">
+        Make Baby Mealtimes Easier. <br>
+        <span class="text-brand-green italic">Starting Today.</span>
+      </h2>
+      <p class="text-brand-muted text-sm sm:text-base mt-3">
+        Instant access to 300+ age-appropriate recipes (6–36m), the smart pantry finder, weekly meal planner, and supportive mom community.
+      </p>
+    </div>
+
+    <!-- Pricing Card -->
+    <div class="bg-white rounded-3xl shadow-2xl border-2 border-brand-green overflow-hidden relative">
+      
+      <!-- Launch Ribbon -->
+      <div class="bg-brand-coral text-white text-center py-2 text-xs font-extrabold uppercase tracking-widest">
+        🔥 Special Launch Offer — Save $39 Today Only
+      </div>
+
+      <div class="p-6 sm:p-10">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 border-b border-stone-200">
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brand-dark">Annual VIP Access</h3>
+            <p class="text-xs sm:text-sm text-brand-muted mt-1">Full, unlimited access to BabyBites on all your devices</p>
+          </div>
+          <div class="mt-4 sm:mt-0 text-left sm:text-right">
+            <span class="text-xs text-stone-400 line-through block">Regular price: $89 / year</span>
+            <div class="flex items-baseline gap-1">
+              <span class="font-serif text-4xl sm:text-5xl font-extrabold text-brand-green">$49.99</span>
+              <span class="text-sm font-semibold text-brand-muted">/ year</span>
+            </div>
+            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md inline-block mt-1">
+              Just $4.16 / month (Billed annually)
+            </span>
+          </div>
+        </div>
+
+        <!-- Checklist of Inclusions -->
+        <div class="py-6">
+          <p class="text-xs font-bold text-stone-500 uppercase tracking-wider mb-4">Everything Included in Your Membership:</p>
+          <div class="grid sm:grid-cols-2 gap-3 text-sm text-brand-dark">
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+              <span><strong>Full 300+ Recipe Library</strong> (6–36 Months)</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+              <span><strong>Smart Pantry Recipe Finder</strong> ("What's in my fridge")</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+              <span><strong>100 Foods Before One</strong> Tracker</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+              <span><strong>Meal Planner & Grocery List</strong> by Aisle</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+              <span><strong>BLW Cutting Guides & Allergen Notes</strong></span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+              <span><strong>Exclusive Moms' Community</strong> Access</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+              <span><strong>New Recipes Added Monthly</strong> automatically</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+              <span><strong>Multi-Device Access</strong> (Phone, Tablet, Desktop)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Big Conversion Button -->
+        <div class="pt-4 text-center">
+          <a href="https://pay.hotmart.com/W103431711O?off=33kcv3ti" target="_blank" rel="noopener noreferrer" class="btn-pulse inline-flex items-center justify-center w-full bg-brand-green hover:bg-brand-greenHover text-white text-sm sm:text-base md:text-lg font-bold py-4 sm:py-5 px-4 sm:px-6 rounded-2xl shadow-xl transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap">
+            <span>Secure My Spot in BabyBites Now</span>
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 ml-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+          </a>
+
+          <!-- Guarantee Badge -->
+          <div class="mt-6 p-4 rounded-2xl bg-brand-cream border border-stone-200/80 flex items-center gap-4 text-left">
+            <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl shrink-0 font-bold">
+              🛡️
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-brand-dark">15-Day 100% Money-Back Guarantee</h4>
+              <p class="text-xs text-brand-muted mt-0.5">
+                Explore the recipes, test the pantry helper, and see how easy mealtimes become. If you're not completely satisfied for any reason, simply email us within 15 days for a prompt, full refund. Zero hassle.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-6 mt-4 text-[11px] text-stone-500 font-medium">
+            <span class="flex items-center gap-1">🔒 256-Bit SSL Encrypted</span>
+            <span>•</span>
+            <span class="flex items-center gap-1">⚡ Instant Account Activation</span>
+            <span>•</span>
+            <span class="flex items-center gap-1">✕ Cancel Anytime</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 11. FAQ ACCORDION (OBJECTION KILLERS) -->
+  <section id="faq" class="py-16 bg-white border-t border-stone-200/60">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold tracking-widest text-brand-green uppercase">FREQUENTLY ASKED QUESTIONS</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-1">
+          Have Questions? We've Got Answers.
+        </h2>
+        <p class="text-brand-muted text-sm sm:text-base mt-2">
+          Everything you need to know before joining BabyBites today.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        
+        <!-- FAQ 1 (Primary Objection) -->
+        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-serif font-bold text-base sm:text-lg text-brand-dark focus:outline-none">
+            <span>I can find free recipes on Instagram and TikTok. Why should I invest in BabyBites?</span>
+            <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
+          </button>
+          <div class="accordion-content pt-3 text-sm text-brand-muted leading-relaxed">
+            Finding what to feed your baby shouldn't be another exhausting chore on your to-do list! Free social media posts lack nutritional validation, age-specific safety cuts, allergen notes, and portion sizing. Plus, searching through endless saved posts while your baby is screaming steals your precious time. BabyBites brings everything together in one organized place with our <strong>Smart Pantry Finder</strong> (which turns your fridge leftovers into balanced meals) and our <strong>100 Foods Tracker</strong>. You're not just buying recipes; you're buying back hours of mental peace.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-serif font-bold text-base sm:text-lg text-brand-dark focus:outline-none">
+            <span>What ages is BabyBites designed for?</span>
+            <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
+          </button>
+          <div class="accordion-content pt-3 text-sm text-brand-muted leading-relaxed">
+            BabyBites is specifically engineered for babies and toddlers from <strong>6 to 36 months</strong>. Our library is categorized into distinct stages: 6–8 months (first purees and gentle textures), 9–11 months (mashes and soft finger foods), 12–23 months (early toddler nutrition), and 24–36 months (active toddler meals).
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-serif font-bold text-base sm:text-lg text-brand-dark focus:outline-none">
+            <span>How does the "What's in Your Pantry" recipe finder work?</span>
+            <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
+          </button>
+          <div class="accordion-content pt-3 text-sm text-brand-muted leading-relaxed">
+            It's as simple as typing 2 or 3 ingredients you have on hand (e.g. oats, banana, egg). The app cross-references safe flavor pairings, omits harsh ingredients that irritate delicate stomachs, and instantly generates an easy recipe with exact measurements and cooking instructions.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-serif font-bold text-base sm:text-lg text-brand-dark focus:outline-none">
+            <span>Do I need prior experience with Baby-Led Weaning (BLW)?</span>
+            <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
+          </button>
+          <div class="accordion-content pt-3 text-sm text-brand-muted leading-relaxed">
+            Not at all! Whether you prefer traditional purees, baby-led weaning (BLW), or a flexible combo approach, BabyBites provides visual cutting guides and texture recommendations for each stage so you feel completely confident preventing choking risks.
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-serif font-bold text-base sm:text-lg text-brand-dark focus:outline-none">
+            <span>I work full time and have almost no time to cook. Is this realistic?</span>
+            <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
+          </button>
+          <div class="accordion-content pt-3 text-sm text-brand-muted leading-relaxed">
+            100% yes! BabyBites was built by busy parents, for busy parents. Over 80% of our recipes take 15 minutes or less to prepare, and we include dedicated freezer-batch guides so you can make meals once and have healthy baby food ready for the entire week.
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-serif font-bold text-base sm:text-lg text-brand-dark focus:outline-none">
+            <span>Can I use BabyBites on my phone, tablet, and computer?</span>
+            <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
+          </button>
+          <div class="accordion-content pt-3 text-sm text-brand-muted leading-relaxed">
+            Yes! You get seamless web and mobile access. You can log into your account instantly on your iPhone, Android, iPad, or laptop browser with zero clunky installation required.
+          </div>
+        </div>
+
+        <!-- FAQ 7 -->
+        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-serif font-bold text-base sm:text-lg text-brand-dark focus:outline-none">
+            <span>What if BabyBites isn't right for me or my baby?</span>
+            <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
+          </button>
+          <div class="accordion-content pt-3 text-sm text-brand-muted leading-relaxed">
+            You are fully protected by our <strong>15-day 100% money-back guarantee</strong>. Log in, try the recipes, explore the pantry tool and community. If you don't feel it saves you hours of stress, email support within 15 days and we will issue a full refund immediately.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 12. FINAL CTA SECTION -->
+  <section class="py-20 bg-brand-cream border-t border-stone-200/60 text-center px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-brand-dark tracking-tight">
+        Ready to Make Baby Mealtimes Easier?
+      </h2>
+      <p class="text-brand-muted text-base sm:text-lg mt-4 max-w-xl mx-auto">
+        Join hundreds of modern parents transforming daily feeding into happy, relaxed milestones.
+      </p>
+      
+      <div class="mt-8 max-w-md mx-auto">
+        <a href="https://pay.hotmart.com/W103431711O?off=33kcv3ti" target="_blank" rel="noopener noreferrer" class="btn-pulse inline-flex items-center justify-center w-full bg-brand-green hover:bg-brand-greenHover text-white text-sm sm:text-base md:text-lg font-bold py-4 px-4 sm:px-6 rounded-2xl shadow-xl transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap">
+          <span>Yes! I Want to Join BabyBites Today</span>
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 ml-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </a>
+        <p class="text-xs text-stone-500 mt-3">
+          🔒 Special Launch Offer: $49.99/year • 15-Day Money-Back Guarantee
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. FOOTER -->
+  <footer class="bg-stone-900 text-stone-400 text-xs py-12 px-4 sm:px-6 border-t border-stone-800">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2">
+        <span class="text-white font-serif font-bold text-lg">BabyBites™</span>
+        <span class="text-stone-500">| Nourishing Little Lives</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-stone-400">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+        <a href="#" class="hover:text-white transition-colors">Pediatric Disclaimer</a>
+        <a href="#" class="hover:text-white transition-colors">Contact Support</a>
+      </div>
+      <p class="text-stone-500 text-center sm:text-right">
+        &copy; 2026 BabyBites. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- 14. STICKY MOBILE CTA BAR (appears on scroll) -->
+  <div id="stickyCta" class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-stone-200 p-3 sm:hidden shadow-2xl transition-transform duration-300 translate-y-full z-40 flex items-center justify-between gap-3">
+    <div>
+      <span class="text-[11px] text-stone-400 line-through block leading-none">$89/yr</span>
+      <span class="font-serif font-bold text-lg text-brand-green leading-none">$49.99</span>
+      <span class="text-[10px] text-stone-500">/year</span>
+    </div>
+    <a href="https://pay.hotmart.com/W103431711O?off=33kcv3ti" target="_blank" rel="noopener noreferrer" class="bg-brand-green hover:bg-brand-greenHover text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-md whitespace-nowrap shrink-0">
+      Get Instant Access
+    </a>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // FAQ Accordion Toggle
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const isOpen = content.classList.contains('open');
+
+      // Close other accordions
+      document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+      document.querySelectorAll('.faq-icon').forEach(i => {
+        i.textContent = '+';
+        i.classList.remove('rotate-45');
+      });
+
+      if (!isOpen) {
+        content.classList.add('open');
+        icon.textContent = '✕';
+      }
+    }
+
+    // Video Play/Pause toggle
+    function toggleVideoPlay() {
+      const video = document.getElementById('appDemoVideo');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+
+      if (video.paused) {
+        video.play();
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+      } else {
+        video.pause();
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+      }
+    }
+
+    // App Features Carousel
+    let currentSlide = 0;
+    const totalSlides = 5;
+
+    function updateCarousel() {
+      const track = document.getElementById('carouselTrack');
+      if (track) {
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      }
+      
+      const dots = document.querySelectorAll('.carousel-dot');
+      dots.forEach((dot, idx) => {
+        if (idx === currentSlide) {
+          dot.className = 'carousel-dot w-6 h-2.5 rounded-full bg-brand-green transition-all';
+        } else {
+          dot.className = 'carousel-dot w-2.5 h-2.5 rounded-full bg-stone-300 transition-all';
+        }
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateCarousel();
+    }
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      updateCarousel();
+    }
+
+    // Touch Swipe Support for Mobile Carousel
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const carouselWrapper = document.getElementById('carouselWrapper');
+    if (carouselWrapper) {
+      carouselWrapper.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      carouselWrapper.addEventListener('touchend', e => {
+        touchEndX = e.changedTouches[0].screenX;
+        if (touchStartX - touchEndX > 45) {
+          nextSlide(); // swipe left -> next
+        } else if (touchEndX - touchStartX > 45) {
+          prevSlide(); // swipe right -> prev
+        }
+      }, { passive: true });
+    }
+
+
+    // Real Mom Reviews Carousel
+    let currentReviewSlide = 0;
+    const totalReviewSlides = 3;
+
+    function updateReviewCarousel() {
+      const track = document.getElementById('reviewsTrack');
+      if (track) {
+        track.style.transform = `translateX(-${currentReviewSlide * 100}%)`;
+      }
+      
+      const dots = document.querySelectorAll('.review-dot');
+      dots.forEach((dot, idx) => {
+        if (idx === currentReviewSlide) {
+          dot.className = 'review-dot w-6 h-2.5 rounded-full bg-brand-green transition-all';
+        } else {
+          dot.className = 'review-dot w-2.5 h-2.5 rounded-full bg-stone-300 transition-all';
+        }
+      });
+    }
+
+    function nextReviewSlide() {
+      currentReviewSlide = (currentReviewSlide + 1) % totalReviewSlides;
+      updateReviewCarousel();
+    }
+
+    function prevReviewSlide() {
+      currentReviewSlide = (currentReviewSlide - 1 + totalReviewSlides) % totalReviewSlides;
+      updateReviewCarousel();
+    }
+
+    function goToReviewSlide(idx) {
+      currentReviewSlide = idx;
+      updateReviewCarousel();
+    }
+
+    // Touch Swipe Support for Reviews
+    let reviewTouchStartX = 0;
+    let reviewTouchEndX = 0;
+    const reviewsWrapper = document.getElementById('reviewsWrapper');
+    if (reviewsWrapper) {
+      reviewsWrapper.addEventListener('touchstart', e => {
+        reviewTouchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      reviewsWrapper.addEventListener('touchend', e => {
+        reviewTouchEndX = e.changedTouches[0].screenX;
+        if (reviewTouchStartX - reviewTouchEndX > 45) {
+          nextReviewSlide();
+        } else if (reviewTouchEndX - reviewTouchStartX > 45) {
+          prevReviewSlide();
+        }
+      }, { passive: true });
+    }
+
+    // Sticky CTA on scroll
+    window.addEventListener('scroll', () => {
+      const stickyCta = document.getElementById('stickyCta');
+      if (window.scrollY > 600) {
+        stickyCta.classList.remove('translate-y-full');
+      } else {
+        stickyCta.classList.add('translate-y-full');
+      }
+    });
+  </script>
+</body>
+</html>
