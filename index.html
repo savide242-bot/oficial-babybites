@@ -113,6 +113,120 @@
       opacity: 1;
     }
   </style>
+  <!-- NexusTrack / Analytics Tracking Script -->
+  <script>
+  (function(){
+    var pid="cdab9d92-febe-48df-8f59-24f03f22247a";
+    var pDash="a418a2f7-dbc7-4d61-8ec2-8a35cbf30404";
+    var purl=encodeURIComponent(window.location.href);
+    var params=new URLSearchParams(window.location.search);
+    var fp=navigator.userAgent+screen.width+screen.height+new Date().getTimezoneOffset();
+    var hash=0;for(var i=0;i<fp.length;i++){hash=((hash<<5)-hash)+fp.charCodeAt(i);hash|=0;}
+    var fingerprint=Math.abs(hash).toString(36);
+    var ref=document.referrer||"";
+    
+    // Detecção Inteligente de Parâmetro Ultra Curto ?c=1 ou ?c=1_b ou ?c=2_s
+    var sc=params.get("c")||params.get("conta")||"";
+    var pAcc="";var pMed="";
+    if(sc){
+      var pArr=sc.split("_");
+      pAcc=pArr[0]==="1"?"conta1":pArr[0]==="2"?"conta2":pArr[0];
+      if(pArr[1]){
+        var pl=pArr[1].toLowerCase();
+        pMed=(pl==="b"||pl==="bio")?"bio":(pl==="s"||pl==="stories")?"stories":(pl==="d"||pl==="direct")?"direct":"reels";
+      }else{
+        pMed="stories";
+      }
+    }
+
+    var utmSrc=params.get("utm_source")||pAcc||"";
+    var utmMed=params.get("utm_medium")||pMed||"";
+    var utmCamp=params.get("utm_campaign")||(pAcc?"organico":"")||"";
+    var utmSrcVal=params.get("src")||(pAcc?(pAcc+(pMed?"_"+pMed:"")):"")||"";
+
+    if(!utmSrc&&ref.match(/instagram\.com|l\.instagram\.com/i)){utmSrc="instagram";}
+    if(!utmSrc&&ref.match(/facebook\.com|fb\.com|m\.facebook/i)){utmSrc="facebook";}
+    
+    // Injeta automaticamente as UTMs e src em todos os botões/links de checkout (Hotmart, Kiwify, PerfectPay, etc.)
+    function injectCheckoutParams(){
+      try{
+        var links=document.querySelectorAll("a[href*='hotmart'],a[href*='kiwify'],a[href*='perfectpay'],a[href*='eduzz'],a[href*='braip'],a[href*='monetizze'],a[href*='pay']");
+        for(var i=0;i<links.length;i++){
+          var u=new URL(links[i].href);
+          if(utmSrc)u.searchParams.set("utm_source",utmSrc);
+          if(utmMed)u.searchParams.set("utm_medium",utmMed);
+          if(utmCamp)u.searchParams.set("utm_campaign",utmCamp);
+          if(utmSrcVal)u.searchParams.set("src",utmSrcVal);
+          if(pDash)u.searchParams.set("nx_dash",pDash);
+          links[i].href=u.toString();
+        }
+      }catch(e){}
+    }
+    setTimeout(injectCheckoutParams,500);
+    setTimeout(injectCheckoutParams,2000);
+
+    // Read _fbc and _fbp from cookies (Meta sets these)
+    var getCk=function(n){return(document.cookie.match(new RegExp("(?:^|;\\s*)"+n+"=([^;]+)"))||[])[1]||"";};
+    var fbcCookie=getCk("_fbc");
+    var fbpCookie=getCk("_fbp");
+    var fbclid=params.get("fbclid")||"";
+    if(!fbcCookie&&fbclid){fbcCookie="fb.1."+Date.now()+"."+fbclid;}
+    if(!fbpCookie){fbpCookie="fb.1."+Date.now()+"."+Math.floor(Math.random()*2147483647);try{document.cookie="_fbp="+fbpCookie+";max-age=7776000;path=/;SameSite=Lax";}catch(e){}}
+    if(fbcCookie&&!getCk("_fbc")){try{document.cookie="_fbc="+fbcCookie+";max-age=7776000;path=/;SameSite=Lax";}catch(e){}}
+    
+    fetch("https://qjfnosljbyqzyrfhiybi.supabase.co/functions/v1/track",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        page_id:pid,
+        nx_dash:pDash,
+        page_url:purl,fingerprint:fingerprint,
+        ip_address:"",user_agent:navigator.userAgent,
+        referrer:ref,
+        utm_source:utmSrc||params.get("utm_source")||"",
+        utm_medium:utmMed||params.get("utm_medium")||"",
+        utm_campaign:utmCamp||params.get("utm_campaign")||"",
+        utm_content:params.get("utm_content")||"",
+        utm_term:params.get("utm_term")||"",
+        src:utmSrcVal,
+        fbc:fbcCookie,
+        fbp:fbpCookie
+      })
+    }).then(r=>r.json()).then(function(d){
+      window.__nxLeadId=d.lead_id;
+      function getCtaLabel(el){
+        var t=el.innerText||el.textContent||"";t=t.trim().substring(0,80);
+        if(t)return t;
+        if(el.title)return el.title;
+        if(el.getAttribute("aria-label"))return el.getAttribute("aria-label");
+        var parent=el.closest("[class*=testimon],[class*=review],[class*=slider],[class*=carousel],[class*=swiper]");
+        if(parent){
+          var cls=(el.className||"").toLowerCase();
+          if(cls.match(/prev|left|back/))return "Previous Testimonial";
+          if(cls.match(/next|right|forward/))return "Next Testimonial";
+          var svg=el.querySelector("svg");
+          if(svg)return "Slider Navigation";
+        }
+        if(el.tagName==="A"&&el.href)return "Link: "+el.href.substring(0,50);
+        return el.tagName==="BUTTON"?"Botão":"Link";
+      }
+      document.querySelectorAll("a,button,[data-cta]").forEach(function(el){
+        el.addEventListener("click",function(){
+          injectCheckoutParams();
+          fetch("https://qjfnosljbyqzyrfhiybi.supabase.co/functions/v1/track-cta",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+              page_id:pid,lead_id:window.__nxLeadId,
+              button_id:el.id||el.getAttribute("data-cta")||"",button_text:getCtaLabel(el),page_url:purl
+            })
+          });
+        });
+      });
+    });
+  })();
+  </script>
+
 </head>
 <body class="bg-brand-cream text-brand-dark font-sans antialiased selection:bg-brand-mint selection:text-brand-greenDark">
 
