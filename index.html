@@ -99,6 +99,84 @@
     }
     .btn-pulse {
       animation: pulseGlow 2.5s infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Sleek diagonal shimmer sweep on CTA buttons */
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      35%, 100% { transform: translateX(240%) skewX(-20deg); }
+    }
+    .btn-pulse::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      animation: shimmerSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Hero load-in animations */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-fade-1 { animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .hero-fade-2 { opacity: 0; animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards; }
+    .hero-fade-3 { opacity: 0; animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards; }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    /* Gentle float effect for seal & phone backdrop */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-gentle {
+      animation: floatGentle 4.5s ease-in-out infinite;
+    }
+
+    /* Slow ambient rotation for guarantee sunburst ring */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .seal-spin-slow {
+      animation: spinSlow 28s linear infinite;
+    }
+
+    /* Card hover lift */
+    .card-lift {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -12px rgba(29, 104, 71, 0.14);
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-fade-1, .hero-fade-2, .hero-fade-3 { opacity: 1; animation: none; }
+      .btn-pulse, .btn-pulse::after, .float-gentle, .seal-spin-slow { animation: none; }
     }
 
     /* Accordion transitions */
@@ -232,8 +310,8 @@
 
   <!-- 1. TOP ANNOUNCEMENT BAR -->
   <aside aria-label="Announcement" class="bg-brand-green text-white text-xs sm:text-sm font-medium py-2.5 px-4 text-center sticky top-0 z-50 shadow-sm flex items-center justify-center gap-2">
-    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-    <span><strong>SPECIAL LAUNCH OFFER:</strong> Save $39 on Annual Membership Today • 15-Day Risk-Free Guarantee</span>
+    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+    <span>Give Your Baby's Feeding Journey a Better Start • <strong>Save $39 Annually</strong> • 30-Day Money-Back Guarantee</span>
   </aside>
 
 
@@ -243,13 +321,13 @@
     <div class="max-w-4xl mx-auto text-center">
 
       <!-- Main Catchy Headline -->
-      <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-extrabold text-brand-dark tracking-tight leading-[1.15] mb-6">
+      <h1 class="hero-fade-1 font-serif text-3xl sm:text-5xl md:text-6xl font-extrabold text-brand-dark tracking-tight leading-[1.15] mb-6">
         Finding What to Make for Your Baby <br class="hidden sm:inline">
         <span class="italic text-brand-green">Has Never Been Easier.</span>
       </h1>
 
       <!-- Subheadline directly targeting mental overload -->
-      <p class="text-base sm:text-xl text-brand-muted max-w-2xl mx-auto mb-10 leading-relaxed">
+      <p class="hero-fade-2 text-base sm:text-xl text-brand-muted max-w-2xl mx-auto mb-10 leading-relaxed">
         Choose your baby's age, pick a mealtime, or enter what's in your fridge. Discover pediatrician-approved, allergy-safe recipes in just a few taps. 
         <strong class="text-brand-dark font-semibold">Less searching, zero stress, more joy at mealtimes.</strong>
       </p>
@@ -257,7 +335,7 @@
     </div>
 
     <!-- 4. INTERACTIVE IPHONE VIDEO SHOWCASE -->
-    <div id="how-it-works" class="max-w-4xl mx-auto mt-2">
+    <div id="how-it-works" class="hero-fade-3 max-w-4xl mx-auto mt-2">
       <div class="text-center mb-6">
         <span class="text-xs font-bold tracking-widest text-brand-green uppercase">SEE HOW IT WORKS</span>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1 text-brand-dark">Discover How Easy Mealtimes Become</h2>
@@ -369,7 +447,7 @@
           </span>
           <span>•</span>
           <span class="flex items-center gap-1 text-emerald-700 font-medium">
-            🛡️ 15-day money-back guarantee
+            🛡️ 30-day money-back guarantee
           </span>
         </div>
       </div>
@@ -381,7 +459,7 @@
   <section class="py-16 bg-white border-y border-stone-200/60">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="reveal text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-bold tracking-widest text-brand-coral uppercase">THE DAILY STRUGGLE</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-1">
           Stop Getting Lost in Saved Instagram Posts & Pinterest Boards
@@ -394,7 +472,7 @@
       <div class="grid md:grid-cols-2 gap-8">
         
         <!-- The Old Way (Frustration) -->
-        <div class="bg-red-50/60 rounded-3xl p-6 sm:p-8 border border-red-100">
+        <div class="reveal reveal-delay-1 card-lift bg-red-50/60 rounded-3xl p-6 sm:p-8 border border-red-100">
           <div class="flex items-center gap-3 mb-5">
             <span class="w-10 h-10 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-xl font-bold">✕</span>
             <h3 class="font-serif text-xl font-bold text-red-950">The Exhausting Way</h3>
@@ -420,7 +498,7 @@
         </div>
 
         <!-- The BabyBites Way (Relief) -->
-        <div class="bg-brand-mint/40 rounded-3xl p-6 sm:p-8 border border-brand-mintBorder">
+        <div class="reveal reveal-delay-2 card-lift bg-brand-mint/40 rounded-3xl p-6 sm:p-8 border border-brand-mintBorder">
           <div class="flex items-center gap-3 mb-5">
             <span class="w-10 h-10 rounded-2xl bg-brand-green text-white flex items-center justify-center text-xl font-bold">✓</span>
             <h3 class="font-serif text-xl font-bold text-brand-greenDark">The BabyBites Way</h3>
@@ -452,7 +530,7 @@
 
   <!-- 6. APP FEATURES CAROUSEL -->
   <section id="features" class="py-16 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6">
-    <div class="text-center max-w-2xl mx-auto mb-10">
+    <div class="reveal text-center max-w-2xl mx-auto mb-10">
       <span class="text-xs font-bold tracking-widest text-brand-green uppercase">INSIDE THE APP</span>
       <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-2">
         Explore the Key Features
@@ -463,7 +541,7 @@
     </div>
 
     <!-- Carousel Container -->
-    <div class="relative max-w-lg mx-auto">
+    <div class="reveal reveal-delay-1 relative max-w-lg mx-auto">
       
       <!-- Slide Track -->
       <div id="carouselWrapper" class="overflow-hidden rounded-3xl bg-white p-5 sm:p-7 shadow-card border border-stone-200/80">
@@ -662,7 +740,7 @@
   <section class="py-16 bg-brand-mint/30 border-y border-brand-mintBorder">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="reveal text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-bold tracking-widest text-brand-green uppercase">CONFIDENCE IN EVERY BITE</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-1">
           More Than Just Recipes: Complete Peace of Mind
@@ -675,7 +753,7 @@
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         
         <!-- Card 1 -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40 transition-colors">
+        <div class="reveal card-lift bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40">
           <h4 class="font-serif font-bold text-base sm:text-lg text-brand-dark">1 - Ingredients & Measures</h4>
           <p class="text-brand-muted text-xs sm:text-[13px] mt-1.5 leading-relaxed">
             Crystal-clear quantities displayed in both US customary (cups, tbsp) and metric units (grams, ml).
@@ -683,7 +761,7 @@
         </div>
 
         <!-- Card 2 -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40 transition-colors">
+        <div class="reveal reveal-delay-1 card-lift bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40">
           <h4 class="font-serif font-bold text-base sm:text-lg text-brand-dark">2 - Easy Step-by-Step Directions</h4>
           <p class="text-brand-muted text-xs sm:text-[13px] mt-1.5 leading-relaxed">
             Simple, numbered instructions that anyone can follow in 15 minutes or less. No culinary jargon.
@@ -691,7 +769,7 @@
         </div>
 
         <!-- Card 3 -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40 transition-colors">
+        <div class="reveal reveal-delay-2 card-lift bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40">
           <h4 class="font-serif font-bold text-base sm:text-lg text-brand-dark">3 - Storage & Freezing Guides</h4>
           <p class="text-brand-muted text-xs sm:text-[13px] mt-1.5 leading-relaxed">
             Safe fridge storage limits (days), freezer tray tips, and safe reheating temperatures for baby.
@@ -699,7 +777,7 @@
         </div>
 
         <!-- Card 4 -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40 transition-colors">
+        <div class="reveal card-lift bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40">
           <h4 class="font-serif font-bold text-base sm:text-lg text-brand-dark">4 - Allergen Information</h4>
           <p class="text-brand-muted text-xs sm:text-[13px] mt-1.5 leading-relaxed">
             Explicit callouts for the top 9 common allergens (eggs, dairy, peanut, wheat, soy, tree nuts, fish, shellfish, sesame).
@@ -707,7 +785,7 @@
         </div>
 
         <!-- Card 5 -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40 transition-colors">
+        <div class="reveal reveal-delay-1 card-lift bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40">
           <h4 class="font-serif font-bold text-base sm:text-lg text-brand-dark">5 - Age Serving & BLW Cuts</h4>
           <p class="text-brand-muted text-xs sm:text-[13px] mt-1.5 leading-relaxed">
             Exact cutting instructions by age: finger strips for 6m, bite-sized cubes for 9m, and utensils for 12m+.
@@ -715,7 +793,7 @@
         </div>
 
         <!-- Card 6 -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40 transition-colors">
+        <div class="reveal reveal-delay-2 card-lift bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 hover:border-brand-green/40">
           <h4 class="font-serif font-bold text-base sm:text-lg text-brand-dark">6 - Pediatrician Tips</h4>
           <p class="text-brand-muted text-xs sm:text-[13px] mt-1.5 leading-relaxed">
             Quick professional insights on nutrient pairing (like Vitamin C with Iron for optimal absorption).
@@ -730,40 +808,42 @@
   <section class="py-16 sm:py-24 bg-brand-mint/20 border-t border-stone-200/60 overflow-hidden">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
       
-      <!-- Top Tag -->
-      <span class="text-xs font-bold tracking-widest text-brand-green uppercase block">
-        EXCLUSIVE MOMS' COMMUNITY
-      </span>
+      <div class="reveal">
+        <!-- Top Tag -->
+        <span class="text-xs font-bold tracking-widest text-brand-green uppercase block">
+          EXCLUSIVE MOMS' COMMUNITY
+        </span>
 
-      <!-- Headline -->
-      <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-dark mt-3 leading-tight">
-        You Don't Have to Navigate This Stage Alone. <br class="hidden sm:inline">
-        <span class="text-brand-green">You Belong Here.</span>
-      </h2>
+        <!-- Headline -->
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-dark mt-3 leading-tight">
+          You Don't Have to Navigate This Stage Alone. <br class="hidden sm:inline">
+          <span class="text-brand-green">You Belong Here.</span>
+        </h2>
 
-      <!-- Subtitle -->
-      <p class="text-brand-muted text-sm sm:text-base max-w-2xl mx-auto mt-4 leading-relaxed">
-        Join an exclusive space to share your questions, celebrate every little milestone, and exchange experiences with moms going through the same stage as you. Here, your voice matters.
-      </p>
+        <!-- Subtitle -->
+        <p class="text-brand-muted text-sm sm:text-base max-w-2xl mx-auto mt-4 leading-relaxed">
+          Join an exclusive space to share your questions, celebrate every little milestone, and exchange experiences with moms going through the same stage as you. Here, your voice matters.
+        </p>
 
-      <!-- 3 Checkpoints -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 mt-6 mb-12 text-xs sm:text-sm font-medium text-brand-dark">
-        <div class="flex items-center gap-2">
-          <span class="w-5 h-5 rounded-full bg-emerald-100 text-brand-green flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-          <span>Share your baby's special moments</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="w-5 h-5 rounded-full bg-emerald-100 text-brand-green flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-          <span>Ask questions and exchange ideas</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="w-5 h-5 rounded-full bg-emerald-100 text-brand-green flex items-center justify-center text-xs font-bold shrink-0">✓</span>
-          <span>Connect with moms on the same journey</span>
+        <!-- 3 Checkpoints -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 mt-6 mb-12 text-xs sm:text-sm font-medium text-brand-dark">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 text-brand-green flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+            <span>Share your baby's special moments</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 text-brand-green flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+            <span>Ask questions and exchange ideas</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 text-brand-green flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+            <span>Connect with moms on the same journey</span>
+          </div>
         </div>
       </div>
 
       <!-- Centered Smartphone Mockup with Real Community Feed -->
-      <div class="flex justify-center">
+      <div class="reveal reveal-delay-1 flex justify-center">
         <div class="iphone-frame shadow-2xl hover:scale-[1.01] transition-transform duration-300">
           <div class="iphone-notch">
             <div class="iphone-camera"></div>
@@ -786,7 +866,7 @@
   <section id="reviews" class="py-16 sm:py-20 bg-white border-y border-stone-200/60">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       
-      <div class="text-center max-w-2xl mx-auto mb-10">
+      <div class="reveal text-center max-w-2xl mx-auto mb-10">
         
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-1">
           Real Moms. Real Messages. Real Experiences.
@@ -797,7 +877,7 @@
       </div>
 
       <!-- Testimonials Carousel Container -->
-      <div class="relative max-w-md mx-auto">
+      <div class="reveal reveal-delay-1 relative max-w-md mx-auto">
         
         <!-- Track Wrapper -->
         <div id="reviewsWrapper" class="overflow-hidden rounded-3xl bg-brand-cream/60 p-5 sm:p-7 shadow-card border border-stone-200/80">
@@ -918,7 +998,7 @@
 
   <!-- 10. HIGH CONVERTING PRICING OFFER STACK -->
   <section id="pricing" class="py-20 max-w-4xl mx-auto px-4 sm:px-6">
-    <div class="text-center max-w-2xl mx-auto mb-10">
+    <div class="reveal text-center max-w-2xl mx-auto mb-10">
       <span class="text-xs font-bold tracking-widest text-brand-green uppercase">YOUR MEMBERSHIP STARTS HERE</span>
       <h2 class="font-serif text-3xl sm:text-5xl font-bold text-brand-dark mt-2">
         Make Baby Mealtimes Easier. <br>
@@ -930,7 +1010,7 @@
     </div>
 
     <!-- Pricing Card -->
-    <div class="bg-white rounded-3xl shadow-2xl border-2 border-brand-green overflow-hidden relative">
+    <div class="reveal reveal-delay-1 card-lift bg-white rounded-3xl shadow-2xl border-2 border-brand-green overflow-hidden relative">
       
       <!-- Launch Ribbon -->
       <div class="bg-brand-coral text-white text-center py-2 text-xs font-extrabold uppercase tracking-widest">
@@ -1008,9 +1088,9 @@
               🛡️
             </div>
             <div>
-              <h4 class="font-bold text-sm text-brand-dark">15-Day 100% Money-Back Guarantee</h4>
+              <h4 class="font-bold text-sm text-brand-dark">30-Day 100% Money-Back Guarantee</h4>
               <p class="text-xs text-brand-muted mt-0.5">
-                Explore the recipes, test the pantry helper, and see how easy mealtimes become. If you're not completely satisfied for any reason, simply email us within 15 days for a prompt, full refund. Zero hassle.
+                Explore the recipes, test the pantry helper, and see how easy mealtimes become. If you're not completely satisfied for any reason, simply email us within 30 days for a prompt, full refund. Zero hassle.
               </p>
             </div>
           </div>
@@ -1034,7 +1114,7 @@
   <section id="faq" class="py-16 bg-white border-t border-stone-200/60">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="reveal text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-bold tracking-widest text-brand-green uppercase">FREQUENTLY ASKED QUESTIONS</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-1">
           Have Questions? We've Got Answers.
@@ -1044,7 +1124,7 @@
         </p>
       </div>
 
-      <div class="space-y-4">
+      <div class="reveal reveal-delay-1 space-y-4">
         
         <!-- FAQ 1 (Primary Objection) -->
         <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
@@ -1119,7 +1199,7 @@
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
           </button>
           <div class="accordion-content pt-3 text-sm text-brand-muted leading-relaxed">
-            You are fully protected by our <strong>15-day 100% money-back guarantee</strong>. Log in, try the recipes, explore the pantry tool and community. If you don't feel it saves you hours of stress, email support within 15 days and we will issue a full refund immediately.
+            You are fully protected by our <strong>30-day 100% money-back guarantee</strong>. Log in, try the recipes, explore the pantry tool and community. If you don't feel it saves you hours of stress, email support within 30 days and we will issue a full refund immediately.
           </div>
         </div>
 
@@ -1128,9 +1208,9 @@
     </div>
   </section>
 
-  <!-- 12. FINAL CTA SECTION -->
+  <!-- 12. FINAL CTA & ELEGANT GUARANTEE SEAL SECTION -->
   <section class="py-20 bg-brand-cream border-t border-stone-200/60 text-center px-4 sm:px-6">
-    <div class="max-w-3xl mx-auto">
+    <div class="reveal max-w-3xl mx-auto">
       <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-brand-dark tracking-tight">
         Ready to Make Baby Mealtimes Easier?
       </h2>
@@ -1144,8 +1224,53 @@
           <svg class="w-4 h-4 sm:w-5 sm:h-5 ml-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
         </a>
         <p class="text-xs text-stone-500 mt-3">
-          🔒 Special Launch Offer: $49.99/year • 15-Day Money-Back Guarantee
+          🔒 Special Launch Offer: $49.99/year • 30-Day Money-Back Guarantee
         </p>
+      </div>
+    </div>
+
+    <!-- Elegant 30-Day Money-Back Guarantee Seal -->
+    <div class="reveal reveal-delay-2 max-w-2xl mx-auto mt-14">
+      <div class="card-lift bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-9 shadow-card border border-amber-200/70 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 text-center sm:text-left relative overflow-hidden">
+        
+        <!-- Subtle top gold accent strip -->
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-300 via-brand-green to-amber-300"></div>
+
+        <!-- Custom Luxury SVG Guarantee Seal -->
+        <div class="relative w-32 h-32 shrink-0 flex items-center justify-center float-gentle">
+          <!-- Slowly rotating starburst / scalloped gold rim -->
+          <svg class="w-32 h-32 seal-spin-slow drop-shadow-md" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldSealGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FDE68A"/>
+                <stop offset="45%" stop-color="#D97706"/>
+                <stop offset="100%" stop-color="#B45309"/>
+              </linearGradient>
+            </defs>
+            <path d="M60 4L67.5 11.2L77.4 7.8L81.7 17.3L92.2 17.5L92.9 28L102.6 31.8L99.7 41.9L107.4 48.9L101.2 57.3L106 66.6L97.3 72.3L98.6 82.7L88.4 85L86 95.2L75.7 93.7L69.9 102.4L60.7 97.5L52.2 103.6L45.3 95.8L35.2 98.6L31.5 88.9L21 88.1L20.9 77.6L11.5 73.2L14.9 63.3L7.8 55.7L14.3 47.6L10.3 38L19.4 33L19 22.5L29.3 21L32.5 11L42.7 13.3L49.1 5L57.9 10.6L60 4Z" fill="url(#goldSealGrad)"/>
+          </svg>
+          <!-- Crisp inner emerald & gold medallion -->
+          <div class="absolute inset-3 rounded-full bg-gradient-to-br from-brand-green to-brand-greenDark border-2 border-amber-200 flex flex-col items-center justify-center text-white shadow-inner px-2">
+            <span class="text-[8px] font-bold uppercase tracking-[0.18em] text-amber-200">100% Risk-Free</span>
+            <span class="font-serif font-extrabold text-2xl leading-none text-white mt-0.5">30</span>
+            <span class="text-[9px] font-extrabold uppercase tracking-widest text-amber-300 mt-0.5">DAYS</span>
+            <div class="flex text-amber-300 text-[8px] mt-0.5 tracking-tighter">★★★★★</div>
+          </div>
+        </div>
+
+        <!-- Guarantee Copy -->
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-amber-700 bg-amber-50 border border-amber-200/80 px-3 py-0.5 rounded-full">
+            ✓ Ironclad Promise
+          </span>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-brand-dark mt-2">
+            30-Day 100% Money-Back Guarantee
+          </h3>
+          <p class="text-xs sm:text-sm text-brand-muted mt-2 leading-relaxed">
+            Try BabyBites completely risk-free for a full month. Explore all 300+ recipes, plan your baby's meals, and connect with our moms' community. If you don't love how much easier mealtimes feel, simply email us within <strong class="text-brand-dark">30 days</strong> for a fast, full refund — no questions asked.
+          </p>
+        </div>
+
       </div>
     </div>
   </section>
@@ -1391,6 +1516,25 @@
         stickyCta.classList.add('translate-y-full');
       }
     });
+
+    // Smooth Scroll Reveal Animations (IntersectionObserver)
+    (function initScrollReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      reveals.forEach(el => observer.observe(el));
+    })();
   </script>
 </body>
 </html>
