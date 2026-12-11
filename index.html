@@ -17,8 +17,8 @@
         extend: {
           colors: {
             brand: {
-              cream: '#FAF7F2',
-              creamDark: '#F3EFE6',
+              cream: '#F6FCF8',
+              creamDark: '#F0FAF4',
               mint: '#EAF5EE',
               mintLight: '#F0FAF4',
               mintBorder: '#D2EAD9',
@@ -50,6 +50,9 @@
     /* Reference Typography System (from solids_club_page / tsc_styles.css) */
     body, button, input, select, textarea {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    body {
+      background-color: #F6FCF8;
     }
 
     .ref-hero-title {
@@ -666,7 +669,7 @@
   </section>
 
   <!-- 3. THE DAILY STRUGGLE -->
-  <section class="py-16 bg-white border-y border-stone-200/60">
+  <section class="py-16 bg-brand-mintLight border-y border-stone-200/60">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       
       <div class="reveal text-center max-w-2xl mx-auto mb-12">
@@ -947,7 +950,7 @@
   </section>
 
   <!-- 5. RECIPE QUALITY AND PREPARATION DETAILS -->
-  <section class="py-16 bg-brand-mint/30 border-y border-brand-mintBorder">
+  <section class="py-16 bg-brand-mintLight border-y border-brand-mintBorder">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       
       <div class="reveal text-center max-w-2xl mx-auto mb-12">
@@ -1015,7 +1018,7 @@
   </section>
 
   <!-- 7. EXCLUSIVE MOMS' COMMUNITY -->
-  <section class="py-16 sm:py-24 bg-brand-mint/20 border-t border-stone-200/60 overflow-hidden">
+  <section class="py-16 sm:py-24 bg-brand-cream border-t border-stone-200/60 overflow-hidden">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
       
       <div class="reveal">
@@ -1072,7 +1075,7 @@
   </section>
 
   <!-- 8. TESTIMONIALS -->
-  <section id="reviews" class="py-16 sm:py-20 bg-white border-y border-stone-200/60">
+  <section id="reviews" class="py-16 sm:py-20 bg-brand-mintLight border-y border-stone-200/60">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       
       <div class="reveal text-center max-w-2xl mx-auto mb-10">
@@ -1089,7 +1092,7 @@
       <div class="reveal reveal-delay-1 relative max-w-md mx-auto">
         
         <!-- Track Wrapper -->
-        <div id="reviewsWrapper" class="overflow-hidden rounded-3xl bg-brand-cream/60 p-5 sm:p-7 shadow-card border border-stone-200/80">
+        <div id="reviewsWrapper" class="overflow-hidden rounded-3xl bg-white p-5 sm:p-7 shadow-card border border-stone-200/80">
           <div id="reviewsTrack" class="flex transition-transform duration-500 ease-out">
             
             <!-- Slide 1 -->
@@ -1349,7 +1352,7 @@
   </section>
 
   <!-- 11. FREQUENTLY ASKED QUESTIONS -->
-  <section id="faq" class="py-16 bg-white border-t border-stone-200/60">
+  <section id="faq" class="py-16 bg-brand-mintLight border-t border-stone-200/60">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       
       <div class="reveal text-center max-w-2xl mx-auto mb-12">
@@ -1362,7 +1365,7 @@
       <div class="reveal reveal-delay-1 space-y-4">
         
         <!-- Question 1 -->
-        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>I can find free recipes on Instagram and TikTok. Why should I buy BabyBites?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1373,7 +1376,7 @@
         </div>
 
         <!-- Question 2 -->
-        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>What ages is BabyBites designed for?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1384,7 +1387,7 @@
         </div>
 
         <!-- Question 3 -->
-        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>How does the Smart Pantry Helper work?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1395,7 +1398,7 @@
         </div>
 
         <!-- Question 4 -->
-        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>Do I need prior experience with Baby-Led Weaning (BLW)?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1406,7 +1409,7 @@
         </div>
 
         <!-- Question 5 -->
-        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>I work full time and have very little time to cook. Can BabyBites help?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1417,7 +1420,7 @@
         </div>
 
         <!-- Question 6 -->
-        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>Can I use BabyBites on my phone, tablet, and computer?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1428,7 +1431,7 @@
         </div>
 
         <!-- Question 7 -->
-        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>Do I have to pay monthly or renew my subscription?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1439,7 +1442,7 @@
         </div>
 
         <!-- Question 8 -->
-        <div class="border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>What if BabyBites isn't right for me?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
