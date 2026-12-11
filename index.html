@@ -266,9 +266,39 @@
         font-size: 14px;
         line-height: 1.7;
       }
+      .tsc-phone-frame {
+        max-width: 275px;
+        border-radius: 32px;
+        padding: 5px;
+      }
+      .tsc-demo-video {
+        border-radius: 27px;
+      }
     }
 
-    /* Phone Mockup Frame */
+    /* Reference Video Phone Frame */
+    .tsc-phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 295px;
+      margin: 0 auto;
+      padding: 6px;
+      background: #243D32;
+      border-radius: 34px;
+      box-shadow: 0 18px 45px rgba(36, 61, 50, 0.13), 0 4px 12px rgba(36, 61, 50, 0.07);
+      overflow: hidden;
+    }
+    .tsc-demo-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 19.5;
+      object-fit: contain;
+      background: #101810;
+      border-radius: 27px;
+    }
+
+    /* Community Phone Mockup Frame */
     .iphone-frame {
       position: relative;
       width: 100%;
@@ -561,94 +591,22 @@
 
       <div class="flex justify-center">
         <!-- Mockup Smartphone -->
-        <div class="iphone-frame">
-          <div class="iphone-notch">
-            <div class="iphone-camera"></div>
-          </div>
-          <div class="iphone-screen shadow-inner group relative cursor-pointer" onclick="handleVideoClick(event)">
-            <video 
-              id="appDemoVideo"
-              class="w-full h-full object-cover" 
-              src="babybites-demo.mp4" 
-              autoplay 
-              loop 
-              muted 
-              playsinline
-              preload="auto"
-              poster="assets/clean_recipe_library.png"
-              aria-label="BabyBites App Live Walkthrough"
-            >
-              Your browser does not support HTML5 video.
-            </video>
-
-            <!-- Big Centered Play Button (appears when paused) -->
-            <div 
-              id="centerPlayOverlay" 
-              class="absolute inset-0 flex items-center justify-center bg-black/35 backdrop-blur-[1px] transition-opacity duration-200 pointer-events-none opacity-0 z-10"
-            >
-              <div class="w-16 h-16 rounded-full bg-brand-green/90 text-white flex items-center justify-center shadow-2xl">
-                <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
-              </div>
-            </div>
-
-            <!-- Glassmorphism Video Controls Overlay (Rewind -10s, Pause/Play, Forward +10s & Timeline) -->
-            <div 
-              id="videoControlsBar"
-              onclick="event.stopPropagation()" 
-              class="absolute bottom-3 left-3 right-3 bg-black/80 hover:bg-black/90 backdrop-blur-md rounded-2xl p-2.5 shadow-2xl border border-white/10 text-white flex flex-col gap-2 z-20 transition-all select-none"
-            >
-              <!-- Progress Scrubber Bar & Timestamp -->
-              <div class="flex items-center gap-2 text-[10px] text-stone-300 font-mono">
-                <span id="currentTimeDisplay" class="shrink-0">0:00</span>
-                <input 
-                  id="videoProgressBar" 
-                  type="range" 
-                  min="0" 
-                  max="100" 
-                  value="0" 
-                  oninput="handleVideoSeek(this.value)"
-                  class="w-full h-1.5 bg-stone-700 rounded-lg appearance-none cursor-pointer accent-emerald-400"
-                >
-                <span id="durationDisplay" class="shrink-0">1:22</span>
-              </div>
-
-              <!-- Buttons: -10s, Play/Pause, +10s -->
-              <div class="flex items-center justify-between px-2 pt-0.5">
-                <!-- Rewind 10s -->
-                <button 
-                  type="button"
-                  onclick="seekVideo(-10)" 
-                  class="flex items-center gap-1 text-[11px] font-bold text-stone-300 hover:text-white bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-full transition-colors active:scale-95"
-                  title="Rewind 10 seconds"
-                >
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0019 16V8a1 1 0 00-1.6-.8l-5.334 4zM4.066 11.2a1 1 0 000 1.6l5.334 4A1 1 0 0011 16V8a1 1 0 00-1.6-.8l-5.334 4z"></path></svg>
-                  <span>-10s</span>
-                </button>
-
-                <!-- Play / Pause Center Button -->
-                <button 
-                  type="button"
-                  id="videoPlayToggle"
-                  onclick="toggleVideoPlay()" 
-                  class="w-9 h-9 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-lg transition-transform active:scale-90"
-                  title="Play / Pause"
-                >
-                  <svg id="pauseIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-                  <svg id="playIcon" class="w-4 h-4 ml-0.5 hidden" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
-                </button>
-
-                <!-- Forward 10s -->
-                <button 
-                  type="button"
-                  onclick="seekVideo(10)" 
-                  class="flex items-center gap-1 text-[11px] font-bold text-stone-300 hover:text-white bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-full transition-colors active:scale-95"
-                  title="Forward 10 seconds"
-                >
-                  <span>+10s</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11.933 12.8a1 1 0 000-1.6L6.6 7.2A1 1 0 005 8v8a1 1 0 001.6.8l5.333-4zM19.933 12.8a1 1 0 000-1.6l-5.333-4A1 1 0 0013 8v8a1 1 0 001.6.8l5.333-4z"></path></svg>
-                </button>
-              </div>
-            </div>          </div>
+        <div class="tsc-phone-frame">
+          <video 
+            id="appDemoVideo"
+            class="tsc-demo-video" 
+            src="babybites-demo.mp4" 
+            autoplay 
+            loop 
+            muted 
+            playsinline
+            controls
+            preload="metadata"
+            poster="assets/clean_recipe_library.png"
+            aria-label="BabyBites App Live Walkthrough"
+          >
+            Your browser does not support HTML5 video.
+          </video>
         </div>
       </div>
 
@@ -1530,77 +1488,6 @@
         content.classList.add('open');
         icon.textContent = '✕';
       }
-    }
-
-    // Full Video Controls (Play, Pause, -10s, +10s, Timeline Scrubbing)
-    const video = document.getElementById('appDemoVideo');
-    const playIcon = document.getElementById('playIcon');
-    const pauseIcon = document.getElementById('pauseIcon');
-    const centerPlayOverlay = document.getElementById('centerPlayOverlay');
-    const progressBar = document.getElementById('videoProgressBar');
-    const currentTimeDisplay = document.getElementById('currentTimeDisplay');
-    const durationDisplay = document.getElementById('durationDisplay');
-
-    function formatVideoTime(seconds) {
-      if (isNaN(seconds) || seconds < 0) return '0:00';
-      const m = Math.floor(seconds / 60);
-      const s = Math.floor(seconds % 60);
-      return `${m}:${s < 10 ? '0' : ''}${s}`;
-    }
-
-    function toggleVideoPlay() {
-      if (!video) return;
-      if (video.paused) {
-        video.play();
-        playIcon?.classList.add('hidden');
-        pauseIcon?.classList.remove('hidden');
-        centerPlayOverlay?.classList.add('opacity-0');
-      } else {
-        video.pause();
-        playIcon?.classList.remove('hidden');
-        pauseIcon?.classList.add('hidden');
-        centerPlayOverlay?.classList.remove('opacity-0');
-      }
-    }
-
-    function handleVideoClick(e) {
-      if (e.target.closest('#videoControlsBar')) return;
-      toggleVideoPlay();
-    }
-
-    function seekVideo(delta) {
-      if (!video) return;
-      video.currentTime = Math.max(0, Math.min(video.duration || 0, video.currentTime + delta));
-    }
-
-    function handleVideoSeek(val) {
-      if (!video || !video.duration) return;
-      video.currentTime = (val / 100) * video.duration;
-    }
-
-    if (video) {
-      video.addEventListener('timeupdate', () => {
-        if (!video.duration) return;
-        const percent = (video.currentTime / video.duration) * 100;
-        if (progressBar) progressBar.value = percent;
-        if (currentTimeDisplay) currentTimeDisplay.textContent = formatVideoTime(video.currentTime);
-      });
-
-      video.addEventListener('loadedmetadata', () => {
-        if (durationDisplay) durationDisplay.textContent = formatVideoTime(video.duration);
-      });
-
-      video.addEventListener('play', () => {
-        playIcon?.classList.add('hidden');
-        pauseIcon?.classList.remove('hidden');
-        centerPlayOverlay?.classList.add('opacity-0');
-      });
-
-      video.addEventListener('pause', () => {
-        playIcon?.classList.remove('hidden');
-        pauseIcon?.classList.add('hidden');
-        centerPlayOverlay?.classList.remove('opacity-0');
-      });
     }
 
     // App Features Carousel
