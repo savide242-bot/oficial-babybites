@@ -131,19 +131,22 @@
       align-items: center;
       text-align: center;
       padding: 26px 20px;
-      border-radius: 17px;
-      border: 1px solid rgba(33, 139, 98, 0.09);
+      border-radius: 20px;
+      border: 2px solid #243D32;
+      box-shadow: 0 6px 0 #243D32, 0 14px 24px -8px rgba(36, 61, 50, 0.14);
     }
     .ref-detail-icon {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 49px;
-      height: 49px;
+      width: 50px;
+      height: 50px;
       margin-bottom: 16px;
-      border-radius: 13px;
+      border-radius: 14px;
       background: #DDF5E6;
-      color: #218B62;
+      color: #1D6847;
+      border: 2px solid #1D6847;
+      box-shadow: 0 4px 0 #1D6847;
       flex-shrink: 0;
     }
     .ref-detail-icon svg {
@@ -336,17 +339,47 @@
       }
     }
 
-    /* Reference Video Phone Frame */
+    /* 3D Stage & Ambient Depth Halo */
+    .phone-3d-stage {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1100px;
+    }
+    .phone-3d-stage::before {
+      content: "";
+      position: absolute;
+      inset: -14px -22px;
+      border-radius: 48px;
+      background: radial-gradient(circle at 35% 30%, rgba(167, 227, 192, 0.55), rgba(29, 104, 71, 0.12) 55%, transparent 75%);
+      filter: blur(20px);
+      z-index: 0;
+      pointer-events: none;
+      animation: haloBreath 5.5s ease-in-out infinite;
+    }
+    @keyframes haloBreath {
+      0%, 100% { transform: scale(0.98) translateY(0px); opacity: 0.78; }
+      50% { transform: scale(1.03) translateY(-4px); opacity: 1; }
+    }
+
+    /* Reference Video Phone Frame with Tactile 3D Extrusion */
     .tsc-phone-frame {
       position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 295px;
       margin: 0 auto;
       padding: 6px;
-      background: #243D32;
+      background: linear-gradient(145deg, #2E5242 0%, #243D32 55%, #172A21 100%);
       border-radius: 34px;
-      box-shadow: 0 18px 45px rgba(36, 61, 50, 0.13), 0 4px 12px rgba(36, 61, 50, 0.07);
+      border: 2.5px solid #14241D;
+      box-shadow:
+        6px 9px 0 #14241D,
+        0 26px 48px -12px rgba(24, 61, 45, 0.30);
       overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
     }
     .tsc-demo-video {
       display: block;
@@ -358,16 +391,22 @@
       border-radius: 27px;
     }
 
-    /* Community Phone Mockup Frame */
+    /* Community Phone Mockup Frame with Tactile 3D Extrusion */
     .iphone-frame {
       position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 320px;
       margin: 0 auto;
       border-radius: 48px;
       padding: 11px;
-      background: #1e2229;
-      box-shadow: 0 25px 60px -12px rgba(23, 107, 75, 0.35), 0 0 0 2px #333a46, inset 0 0 0 2px rgba(255,255,255,0.1);
+      background: linear-gradient(145deg, #2C333F 0%, #1E2229 55%, #12151A 100%);
+      border: 2.5px solid #11161D;
+      box-shadow:
+        7px 10px 0 #11161D,
+        0 28px 54px -14px rgba(23, 107, 75, 0.34);
+      transform-style: preserve-3d;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
     }
     .iphone-screen {
       position: relative;
@@ -399,16 +438,38 @@
       background: #141b2d;
       box-shadow: inset 0 0 2px #304a7a;
     }
-    
-    /* Subtle pulsing CTA highlight */
+
+    /* Chunky Tactile 3D Push-Button CTA + Pulse + Shimmer */
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(29, 104, 71, 0.4); }
-      50% { box-shadow: 0 0 0 14px rgba(29, 104, 71, 0); }
+      0%, 100% { box-shadow: 0 7px 0 #0D3A27, 0 14px 24px -4px rgba(15, 62, 42, 0.34), 0 0 0 0 rgba(29, 104, 71, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.28); }
+      50% { box-shadow: 0 7px 0 #0D3A27, 0 16px 28px -4px rgba(15, 62, 42, 0.40), 0 0 0 11px rgba(29, 104, 71, 0), inset 0 2px 0 rgba(255, 255, 255, 0.28); }
     }
     .btn-pulse {
-      animation: pulseGlow 2.5s infinite;
+      background: linear-gradient(180deg, #25875C 0%, #1D6847 65%, #17543A 100%);
+      border: 2px solid #0D3A27;
+      border-radius: 9999px !important;
+      animation: pulseGlow 2.6s infinite;
       position: relative;
       overflow: hidden;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.16s ease !important;
+    }
+    .btn-pulse:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 9px 0 #0D3A27, 0 18px 30px -4px rgba(15, 62, 42, 0.38), inset 0 2px 0 rgba(255, 255, 255, 0.32);
+    }
+    .btn-pulse:active {
+      transform: translateY(5px) !important;
+      box-shadow: 0 2px 0 #0D3A27, 0 6px 12px -4px rgba(15, 62, 42, 0.30), inset 0 2px 0 rgba(255, 255, 255, 0.18) !important;
+    }
+    .btn-pulse span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s ease;
+    }
+    .btn-pulse:hover span {
+      transform: translateX(3px);
     }
 
     /* Sleek diagonal shimmer sweep on CTA buttons */
@@ -423,43 +484,82 @@
       left: 0;
       width: 45%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
       transform: translateX(-140%) skewX(-20deg);
-      animation: shimmerSweep 4.2s ease-in-out infinite;
+      animation: shimmerSweep 4s ease-in-out infinite;
       pointer-events: none;
     }
 
-    /* Hero load-in animations */
-    @keyframes heroFadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Tactile 3D Badges, Pills & Nav Arrows */
+    .badge-3d {
+      border: 2px solid #243D32;
+      box-shadow: 0 4px 0 #243D32;
     }
-    .hero-fade-1 { animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .hero-fade-2 { opacity: 0; animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards; }
-    .hero-fade-3 { opacity: 0; animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards; }
+    .badge-3d-dark {
+      background: #1E2E27;
+      color: #FFFFFF;
+      border: 2px solid #0E1813;
+      box-shadow: 0 4px 0 #0E1813;
+    }
+    .badge-3d-amber {
+      border: 1.5px solid #D97706;
+      box-shadow: 0 3px 0 #D97706;
+    }
+    .arrow-3d {
+      border: 2px solid #243D32 !important;
+      box-shadow: 0 4px 0 #243D32, 0 8px 16px -4px rgba(36, 61, 50, 0.22) !important;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease !important;
+    }
+    .arrow-3d:hover {
+      transform: translateY(calc(-50% - 2px)) !important;
+      box-shadow: 0 6px 0 #243D32, 0 12px 20px -4px rgba(36, 61, 50, 0.28) !important;
+    }
+    .arrow-3d:active {
+      transform: translateY(calc(-50% + 2px)) !important;
+      box-shadow: 0 2px 0 #243D32 !important;
+    }
 
-    /* Scroll reveal animations */
+    /* Hero load-in 3D spring animations */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: perspective(900px) translateY(24px) rotateX(6deg) scale(0.97); }
+      to { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg) scale(1); }
+    }
+    .hero-fade-1 { animation: heroFadeUp 0.72s cubic-bezier(0.34, 1.4, 0.64, 1) forwards; }
+    .hero-fade-2 { opacity: 0; animation: heroFadeUp 0.72s cubic-bezier(0.34, 1.4, 0.64, 1) 0.12s forwards; }
+    .hero-fade-3 { opacity: 0; animation: heroFadeUp 0.85s cubic-bezier(0.34, 1.4, 0.64, 1) 0.24s forwards; }
+
+    /* Scroll reveal 3D spring animations */
     .reveal {
       opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: perspective(1000px) translateY(28px) rotateX(5deg) scale(0.97);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.34, 1.35, 0.64, 1);
       will-change: opacity, transform;
     }
     .reveal.is-visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
     }
     .reveal-delay-1 { transition-delay: 0.08s; }
     .reveal-delay-2 { transition-delay: 0.16s; }
     .reveal-delay-3 { transition-delay: 0.24s; }
 
-    /* Gentle float effect for seal & phone backdrop */
+    /* Gentle 3D float effect for seal & ambient accents */
     @keyframes floatGentle {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+      0%, 100% { transform: translateY(0px) rotateY(-4deg); }
+      50% { transform: translateY(-7px) rotateY(4deg); }
     }
     .float-gentle {
-      animation: floatGentle 4.5s ease-in-out infinite;
+      animation: floatGentle 4.8s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes orbDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(10px, -14px, 0) scale(1.06); }
+    }
+    .ambient-orb {
+      animation: orbDrift 9s ease-in-out infinite;
+      pointer-events: none;
     }
 
     /* Slow ambient rotation for guarantee sunburst ring */
@@ -471,20 +571,90 @@
       animation: spinSlow 28s linear infinite;
     }
 
-    /* Card hover lift */
+    /* Tactile Neo-3D Elevated Card Surfaces */
     .card-lift {
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      border: 2px solid #243D32 !important;
+      box-shadow: 0 7px 0 #243D32, 0 18px 32px -12px rgba(36, 61, 50, 0.16);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      transform-style: preserve-3d;
     }
     .card-lift:hover {
       transform: translateY(-4px);
-      box-shadow: 0 18px 36px -12px rgba(29, 104, 71, 0.14);
+      box-shadow: 0 11px 0 #243D32, 0 24px 40px -12px rgba(36, 61, 50, 0.22);
+    }
+    .card-3d-red {
+      border: 2px solid #B91C1C !important;
+      box-shadow: 0 7px 0 #B91C1C, 0 16px 28px -12px rgba(185, 28, 28, 0.14) !important;
+    }
+    .card-3d-red:hover {
+      box-shadow: 0 11px 0 #B91C1C, 0 22px 34px -12px rgba(185, 28, 28, 0.20) !important;
+    }
+    .card-3d-amber {
+      border: 2px solid #B45309 !important;
+      box-shadow: 0 8px 0 #B45309, 0 20px 36px -12px rgba(180, 83, 9, 0.18) !important;
+    }
+    .card-3d-amber:hover {
+      box-shadow: 0 12px 0 #B45309, 0 26px 42px -12px rgba(180, 83, 9, 0.24) !important;
+    }
+
+    .ref-detail-icon {
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+    }
+    .ref-detail-card:hover .ref-detail-icon {
+      transform: translateY(-4px) scale(1.08) rotate(-4deg);
+      box-shadow: 0 7px 0 #1D6847;
+    }
+
+    /* Tactile 3D Pricing Spotlight Card */
+    .offer-3d-card {
+      border: 2.5px solid #243D32 !important;
+      box-shadow: 0 10px 0 #243D32, 0 28px 56px -14px rgba(29, 104, 71, 0.24);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      transform-style: preserve-3d;
+    }
+    .offer-3d-ribbon {
+      background: linear-gradient(180deg, #EE7A5D 0%, #E76F51 60%, #D95E40 100%);
+      border-bottom: 2px solid #243D32;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+    .carousel-3d-img {
+      border: 2px solid #243D32 !important;
+      box-shadow: 0 6px 0 #243D32, 0 14px 26px -10px rgba(24, 61, 45, 0.20);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #carouselWrapper:hover .carousel-3d-img,
+    #reviewsWrapper:hover .carousel-3d-img {
+      transform: translateY(-3px) scale(1.015);
+    }
+
+    .faq-3d-item {
+      border: 2px solid #243D32 !important;
+      box-shadow: 0 5px 0 #243D32;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .faq-3d-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #243D32;
+    }
+
+    /* Top Reading Progress Bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #34D399, #1D6847);
+      z-index: 60;
+      pointer-events: none;
+      transition: width 0.08s linear;
     }
 
     /* Respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
       .hero-fade-1, .hero-fade-2, .hero-fade-3 { opacity: 1; animation: none; }
-      .btn-pulse, .btn-pulse::after, .float-gentle, .seal-spin-slow { animation: none; }
+      .btn-pulse, .btn-pulse::after, .float-gentle, .seal-spin-slow, .ambient-orb, .phone-3d-stage::before { animation: none; }
     }
 
     /* Accordion transitions */
@@ -616,6 +786,9 @@
 </head>
 <body class="bg-brand-cream text-brand-dark font-sans antialiased selection:bg-brand-mint selection:text-brand-greenDark">
 
+  <!-- Top Reading Progress Indicator -->
+  <div id="scrollProgress" aria-hidden="true"></div>
+
   <!-- 1. TOP ANNOUNCEMENT BAR -->
   <aside aria-label="Announcement" class="bg-[#243D32] text-[#F6FCF8] border-b border-[#1A2E25] text-[11px] sm:text-[13px] font-medium py-2 px-3 sm:px-4 text-center sticky top-0 z-50 shadow-sm flex items-center justify-center">
     <span class="sm:whitespace-nowrap leading-snug tracking-wide">
@@ -624,8 +797,12 @@
   </aside>
 
   <!-- 2. HERO SECTION -->
-  <section class="pt-10 sm:pt-16 pb-16 sm:pb-24 px-4 sm:px-6 overflow-hidden">
-    <div class="max-w-4xl mx-auto text-center">
+  <section class="relative pt-10 sm:pt-16 pb-16 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+    <!-- Subtle 3D Ambient Depth Orbs -->
+    <div aria-hidden="true" class="ambient-orb absolute -top-16 -left-24 w-72 h-72 rounded-full bg-[#DDF5E6]/75 blur-3xl"></div>
+    <div aria-hidden="true" class="ambient-orb absolute top-40 -right-24 w-80 h-80 rounded-full bg-amber-100/45 blur-3xl" style="animation-delay: -3.5s;"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center">
 
       <!-- Main Catchy Headline -->
       <h1 class="hero-fade-1 ref-hero-title text-brand-dark mb-4">
@@ -657,23 +834,25 @@
       </div>
 
       <div class="flex justify-center">
-        <!-- Mockup Smartphone -->
-        <div class="tsc-phone-frame">
-          <video 
-            id="appDemoVideo"
-            class="tsc-demo-video" 
-            src="babybites-demo.mp4" 
-            autoplay 
-            loop 
-            muted 
-            playsinline
-            controls
-            preload="metadata"
-            poster="assets/clean_recipe_library.png"
-            aria-label="BabyBites App Live Walkthrough"
-          >
-            Your browser does not support HTML5 video.
-          </video>
+        <!-- Mockup Smartphone (3D Stage + Interactive Tilt) -->
+        <div class="phone-3d-stage" data-tilt-3d>
+          <div class="tsc-phone-frame">
+            <video 
+              id="appDemoVideo"
+              class="tsc-demo-video" 
+              src="babybites-demo.mp4" 
+              autoplay 
+              loop 
+              muted 
+              playsinline
+              controls
+              preload="metadata"
+              poster="assets/clean_recipe_library.png"
+              aria-label="BabyBites App Live Walkthrough"
+            >
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
         </div>
       </div>
 
@@ -682,8 +861,8 @@
         <a href="https://pay.hotmart.com/Q102665963M?checkoutMode=10" target="_blank" rel="noopener noreferrer" class="btn-pulse ref-cta-btn inline-flex items-center justify-center w-full bg-brand-green hover:bg-brand-greenHover text-white py-4 px-4 sm:px-6 rounded-2xl shadow-lg transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap">
           <span>GET LIFETIME ACCESS TO BABYBITES →</span>
         </a>
-        <div class="mt-3">
-          <span class="ref-cta-note inline-flex items-center gap-1.5 bg-amber-50 text-amber-900 border border-amber-300/80 px-3.5 py-1 rounded-full font-bold shadow-xs">
+        <div class="mt-4">
+          <span class="ref-cta-note badge-3d-amber inline-flex items-center gap-1.5 bg-amber-50 text-amber-900 px-3.5 py-1.5 rounded-full font-bold">
             🛡️ Protected by Our 30-Day Money-Back Guarantee
           </span>
         </div>
@@ -709,9 +888,9 @@
       <div class="grid md:grid-cols-2 gap-8">
         
         <!-- Left Column: The Old Way -->
-        <div class="reveal reveal-delay-1 card-lift bg-red-50/60 rounded-3xl p-6 sm:p-8 border border-red-100">
+        <div class="reveal reveal-delay-1 card-lift card-3d-red bg-red-50/80 rounded-3xl p-6 sm:p-8">
           <div class="flex items-center gap-3 mb-5">
-            <span class="w-10 h-10 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-xl font-bold">✕</span>
+            <span class="w-10 h-10 rounded-2xl bg-red-100 text-red-600 border-2 border-red-600 shadow-[0_3px_0_#DC2626] flex items-center justify-center text-xl font-bold">✕</span>
             <h3 class="ref-card-title-lg text-red-950">The Old Way</h3>
           </div>
           <ul class="space-y-4 ref-list-item text-red-900/80">
@@ -735,9 +914,9 @@
         </div>
 
         <!-- Right Column: The BabyBites Way -->
-        <div class="reveal reveal-delay-2 card-lift bg-brand-mint/40 rounded-3xl p-6 sm:p-8 border border-brand-mintBorder">
+        <div class="reveal reveal-delay-2 card-lift bg-brand-mint/70 rounded-3xl p-6 sm:p-8">
           <div class="flex items-center gap-3 mb-5">
-            <span class="w-10 h-10 rounded-2xl bg-brand-green text-white flex items-center justify-center text-xl font-bold">✓</span>
+            <span class="w-10 h-10 rounded-2xl bg-brand-green text-white border-2 border-[#0D3A27] shadow-[0_3px_0_#0D3A27] flex items-center justify-center text-xl font-bold">✓</span>
             <h3 class="ref-card-title-lg text-brand-greenDark">The BabyBites Way</h3>
           </div>
           <ul class="space-y-4 ref-list-item text-brand-dark">
@@ -781,15 +960,15 @@
     <div class="reveal reveal-delay-1 relative max-w-lg mx-auto">
       
       <!-- Slide Track -->
-      <div id="carouselWrapper" class="overflow-hidden rounded-3xl bg-white p-5 sm:p-7 shadow-card border border-stone-200/80">
+      <div id="carouselWrapper" class="card-lift overflow-hidden rounded-3xl bg-white p-5 sm:p-7 border border-stone-200/80">
         <div id="carouselTrack" class="flex transition-transform duration-500 ease-out">
           
           <!-- Slide 1: 300+ Age-Adapted Baby Recipes -->
           <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-            <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+            <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
               01 / 09 • RECIPE LIBRARY
             </span>
-            <div class="max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden shadow-md border-2 border-stone-100 mb-4 bg-stone-50">
+            <div class="carousel-3d-img max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden border-2 border-stone-100 mb-4 bg-stone-50">
               <img src="assets/feat_1_recipes.png" alt="300+ Age-Adapted Baby Recipes" class="w-full h-auto object-cover" loading="lazy">
             </div>
             <h3 class="ref-card-title-lg text-brand-dark">300+ Age-Adapted Baby Recipes</h3>
@@ -800,10 +979,10 @@
 
           <!-- Slide 2: Weekly Meal Planner -->
           <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-            <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+            <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
               02 / 09 • MEAL ORGANIZATION
             </span>
-            <div class="max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden shadow-md border-2 border-stone-100 mb-4 bg-stone-50">
+            <div class="carousel-3d-img max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden border-2 border-stone-100 mb-4 bg-stone-50">
               <img src="assets/feat_2_planner.png" alt="Weekly Meal Planner" class="w-full h-auto object-cover" loading="lazy">
             </div>
             <h3 class="ref-card-title-lg text-brand-dark">Weekly Meal Planner</h3>
@@ -814,10 +993,10 @@
 
           <!-- Slide 3: Smart Grocery Shopping List -->
           <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-            <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+            <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
               03 / 09 • SHOPPING ORGANIZATION
             </span>
-            <div class="max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden shadow-md border-2 border-stone-100 mb-4 bg-stone-50">
+            <div class="carousel-3d-img max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden border-2 border-stone-100 mb-4 bg-stone-50">
               <img src="assets/feat_3_shopping.png" alt="Smart Grocery Shopping List" class="w-full h-auto object-cover" loading="lazy">
             </div>
             <h3 class="ref-card-title-lg text-brand-dark">Smart Grocery Shopping List</h3>
@@ -828,10 +1007,10 @@
 
           <!-- Slide 4: Exclusive Moms Community -->
           <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-            <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+            <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
               04 / 09 • MOTHERHOOD COMMUNITY
             </span>
-            <div class="max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden shadow-md border-2 border-stone-100 mb-4 bg-stone-50">
+            <div class="carousel-3d-img max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden border-2 border-stone-100 mb-4 bg-stone-50">
               <img src="assets/feat_4_community.png" alt="Exclusive Moms Community" class="w-full h-auto object-cover" loading="lazy">
             </div>
             <h3 class="ref-card-title-lg text-brand-dark">Exclusive Moms Community</h3>
@@ -842,10 +1021,10 @@
 
           <!-- Slide 5: Smart Pantry Helper -->
           <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-            <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+            <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
               05 / 09 • SMART RECIPE DISCOVERY
             </span>
-            <div class="max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden shadow-md border-2 border-stone-100 mb-4 bg-stone-50">
+            <div class="carousel-3d-img max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden border-2 border-stone-100 mb-4 bg-stone-50">
               <img src="assets/feat_5_pantry.png" alt="Smart Pantry Helper" class="w-full h-auto object-cover" loading="lazy">
             </div>
             <h3 class="ref-card-title-lg text-brand-dark">Smart Pantry Helper</h3>
@@ -856,10 +1035,10 @@
 
           <!-- Slide 6: 100 Foods Before One Tracker -->
           <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-            <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+            <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
               06 / 09 • FOOD INTRODUCTION
             </span>
-            <div class="max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden shadow-md border-2 border-stone-100 mb-4 bg-stone-50">
+            <div class="carousel-3d-img max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden border-2 border-stone-100 mb-4 bg-stone-50">
               <img src="assets/feat_6_100_foods.jpg" alt="100 Foods Before One Tracker" class="w-full h-auto object-cover" loading="lazy">
             </div>
             <h3 class="ref-card-title-lg text-brand-dark">100 Foods Before One Tracker</h3>
@@ -870,10 +1049,10 @@
 
           <!-- Slide 7: Freezer-Friendly Meals & Storage Guide -->
           <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-            <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+            <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
               07 / 09 • MEAL PREPARATION
             </span>
-            <div class="max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden shadow-md border-2 border-stone-100 mb-4 bg-stone-50">
+            <div class="carousel-3d-img max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden border-2 border-stone-100 mb-4 bg-stone-50">
               <img src="assets/feat_7_freezer.jpg" alt="Freezer-Friendly Meals & Storage Guide" class="w-full h-auto object-cover" loading="lazy">
             </div>
             <h3 class="ref-card-title-lg text-brand-dark">Freezer-Friendly Meals &amp; Storage Guide</h3>
@@ -884,10 +1063,10 @@
 
           <!-- Slide 8: Top 9 Allergen Tracker -->
           <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-            <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+            <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
               08 / 09 • FOOD INTRODUCTION TRACKING
             </span>
-            <div class="max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden shadow-md border-2 border-stone-100 mb-4 bg-stone-50">
+            <div class="carousel-3d-img max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden border-2 border-stone-100 mb-4 bg-stone-50">
               <img src="assets/feat_8_allergens.jpg" alt="Top 9 Allergen Tracker" class="w-full h-auto object-cover" loading="lazy">
             </div>
             <h3 class="ref-card-title-lg text-brand-dark">Top 9 Allergen Tracker</h3>
@@ -898,10 +1077,10 @@
 
           <!-- Slide 9: Ingredient Swap Guide -->
           <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-            <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+            <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
               09 / 09 • RECIPE FLEXIBILITY
             </span>
-            <div class="max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden shadow-md border-2 border-stone-100 mb-4 bg-stone-50">
+            <div class="carousel-3d-img max-w-[270px] sm:max-w-[300px] rounded-2xl overflow-hidden border-2 border-stone-100 mb-4 bg-stone-50">
               <img src="assets/feat_9_swap.jpg" alt="Ingredient Swap Guide" class="w-full h-auto object-cover" loading="lazy">
             </div>
             <h3 class="ref-card-title-lg text-brand-dark">Ingredient Swap Guide</h3>
@@ -916,7 +1095,7 @@
       <!-- Navigation Arrows -->
       <button 
         onclick="prevSlide()" 
-        class="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-brand-green shadow-lg border border-stone-200 flex items-center justify-center hover:bg-brand-mint transition-all focus:outline-none z-10"
+        class="arrow-3d absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-brand-green flex items-center justify-center hover:bg-brand-mint focus:outline-none z-10"
         aria-label="Previous Slide"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
@@ -924,7 +1103,7 @@
 
       <button 
         onclick="nextSlide()" 
-        class="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-brand-green shadow-lg border border-stone-200 flex items-center justify-center hover:bg-brand-mint transition-all focus:outline-none z-10"
+        class="arrow-3d absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-brand-green flex items-center justify-center hover:bg-brand-mint focus:outline-none z-10"
         aria-label="Next Slide"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
@@ -1090,17 +1269,19 @@
 
       <!-- Centered Smartphone Mockup with Real Community Feed -->
       <div class="reveal reveal-delay-1 flex justify-center">
-        <div class="iphone-frame shadow-2xl hover:scale-[1.01] transition-transform duration-300">
-          <div class="iphone-notch">
-            <div class="iphone-camera"></div>
-          </div>
-          <div class="iphone-screen">
-            <img 
-              src="assets/community_feed_emily.png" 
-              alt="BabyBites Exclusive Mothers Community Feed" 
-              class="w-full h-full object-cover"
-              loading="lazy"
-            >
+        <div class="phone-3d-stage" data-tilt-3d>
+          <div class="iphone-frame">
+            <div class="iphone-notch">
+              <div class="iphone-camera"></div>
+            </div>
+            <div class="iphone-screen">
+              <img 
+                src="assets/community_feed_emily.png" 
+                alt="BabyBites Exclusive Mothers Community Feed" 
+                class="w-full h-full object-cover"
+                loading="lazy"
+              >
+            </div>
           </div>
         </div>
       </div>
@@ -1126,65 +1307,65 @@
       <div class="reveal reveal-delay-1 relative max-w-md mx-auto">
         
         <!-- Track Wrapper -->
-        <div id="reviewsWrapper" class="overflow-hidden rounded-3xl bg-white p-5 sm:p-7 shadow-card border border-stone-200/80">
+        <div id="reviewsWrapper" class="card-lift overflow-hidden rounded-3xl bg-white p-5 sm:p-7 border border-stone-200/80">
           <div id="reviewsTrack" class="flex transition-transform duration-500 ease-out">
             
             <!-- Slide 1 -->
             <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-              <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+              <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
                 01 / 06
               </span>
-              <div class="w-full rounded-2xl overflow-hidden shadow-md border border-stone-200 bg-black">
+              <div class="carousel-3d-img w-full rounded-2xl overflow-hidden border border-stone-200 bg-black">
                 <img src="assets/testimonial_1.png" alt="Real Mom Testimonial - BabyBites" class="w-full h-auto max-h-[460px] object-contain mx-auto" loading="lazy">
               </div>
             </div>
 
             <!-- Slide 2 -->
             <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-              <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+              <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
                 02 / 06
               </span>
-              <div class="w-full rounded-2xl overflow-hidden shadow-md border border-stone-200 bg-black">
+              <div class="carousel-3d-img w-full rounded-2xl overflow-hidden border border-stone-200 bg-black">
                 <img src="assets/testimonial_2.png" alt="Real Mom Testimonial - BabyBites" class="w-full h-auto max-h-[460px] object-contain mx-auto" loading="lazy">
               </div>
             </div>
 
             <!-- Slide 3 -->
             <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-              <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+              <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
                 03 / 06
               </span>
-              <div class="w-full rounded-2xl overflow-hidden shadow-md border border-stone-200 bg-black">
+              <div class="carousel-3d-img w-full rounded-2xl overflow-hidden border border-stone-200 bg-black">
                 <img src="assets/testimonial_4.jpg?v=2" alt="Real Mom Testimonial - BabyBites Growth Tracker" class="w-full h-auto max-h-[460px] object-contain mx-auto" loading="lazy">
               </div>
             </div>
 
             <!-- Slide 4 -->
             <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-              <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+              <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
                 04 / 06
               </span>
-              <div class="w-full rounded-2xl overflow-hidden shadow-md border border-stone-200 bg-black">
+              <div class="carousel-3d-img w-full rounded-2xl overflow-hidden border border-stone-200 bg-black">
                 <img src="assets/testimonial_5.jpg" alt="Real Mom Testimonial - Simple Recipes" class="w-full h-auto max-h-[460px] object-contain mx-auto" loading="lazy">
               </div>
             </div>
 
             <!-- Slide 5 -->
             <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-              <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+              <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
                 05 / 06
               </span>
-              <div class="w-full rounded-2xl overflow-hidden shadow-md border border-stone-200 bg-black">
+              <div class="carousel-3d-img w-full rounded-2xl overflow-hidden border border-stone-200 bg-black">
                 <img src="assets/testimonial_6.jpg" alt="Real Mom Testimonial - Meal Planner and Community" class="w-full h-auto max-h-[460px] object-contain mx-auto" loading="lazy">
               </div>
             </div>
 
             <!-- Slide 6 -->
             <div class="w-full shrink-0 flex flex-col items-center text-center px-1">
-              <span class="ref-pill-badge text-brand-green bg-brand-mint px-3 py-1 rounded-full uppercase tracking-wider mb-3 border border-brand-mintBorder">
+              <span class="ref-pill-badge badge-3d text-brand-green bg-brand-mint px-3.5 py-1 rounded-full uppercase tracking-wider mb-3">
                 06 / 06
               </span>
-              <div class="w-full rounded-2xl overflow-hidden shadow-md border border-stone-200 bg-black">
+              <div class="carousel-3d-img w-full rounded-2xl overflow-hidden border border-stone-200 bg-black">
                 <img src="assets/testimonial_7.jpg" alt="Real Mom Testimonial - Pantry Helper and Ingredient Swap" class="w-full h-auto max-h-[460px] object-contain mx-auto" loading="lazy">
               </div>
             </div>
@@ -1195,7 +1376,7 @@
         <!-- Navigation Arrows -->
         <button 
           onclick="prevReviewSlide()" 
-          class="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-brand-green shadow-lg border border-stone-200 flex items-center justify-center hover:bg-brand-mint transition-all focus:outline-none z-10"
+          class="arrow-3d absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-brand-green flex items-center justify-center hover:bg-brand-mint focus:outline-none z-10"
           aria-label="Previous Testimonial"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
@@ -1203,7 +1384,7 @@
 
         <button 
           onclick="nextReviewSlide()" 
-          class="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-brand-green shadow-lg border border-stone-200 flex items-center justify-center hover:bg-brand-mint transition-all focus:outline-none z-10"
+          class="arrow-3d absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-brand-green flex items-center justify-center hover:bg-brand-mint focus:outline-none z-10"
           aria-label="Next Testimonial"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
@@ -1237,10 +1418,10 @@
     </div>
 
     <!-- Pricing Card -->
-    <div class="reveal reveal-delay-1 card-lift bg-white rounded-3xl shadow-2xl border-2 border-brand-green overflow-hidden relative">
+    <div class="reveal reveal-delay-1 offer-3d-card bg-white rounded-3xl border-2 border-brand-green overflow-hidden relative">
       
       <!-- Offer Label -->
-      <div class="bg-brand-coral text-white text-center py-2.5 ref-offer-badge uppercase">
+      <div class="offer-3d-ribbon text-white text-center py-2.5 ref-offer-badge uppercase">
         EXCLUSIVE LIFETIME OFFER
       </div>
 
@@ -1256,7 +1437,7 @@
               <span class="ref-offer-amount text-brand-green">$39.99</span>
               <span class="ref-cta-note font-extrabold uppercase tracking-wider text-brand-muted">ONE-TIME PAYMENT</span>
             </div>
-            <span class="ref-offer-savings text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md inline-block mt-1">
+            <span class="ref-offer-savings badge-3d text-emerald-900 bg-emerald-100 px-3 py-1 rounded-full inline-block mt-1.5">
               Pay Once • Save $49 • No Recurring Payments
             </span>
           </div>
@@ -1267,58 +1448,58 @@
           <p class="ref-card-title text-stone-500 uppercase tracking-wider mb-4">Everything Included With Your Purchase</p>
           <div class="grid sm:grid-cols-2 gap-3 ref-list-item text-brand-dark font-medium">
             <div class="flex items-start gap-2.5">
-              <span class="text-emerald-600 font-bold shrink-0">✓</span>
+              <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-green border border-brand-green shadow-[0_2px_0_#1D6847] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
               <span>300+ Baby Recipes for Ages 6–36 Months</span>
             </div>
             <div class="flex items-start gap-2.5">
-              <span class="text-emerald-600 font-bold shrink-0">✓</span>
+              <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-green border border-brand-green shadow-[0_2px_0_#1D6847] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
               <span>Smart Pantry Recipe Finder</span>
             </div>
             <div class="flex items-start gap-2.5">
-              <span class="text-emerald-600 font-bold shrink-0">✓</span>
+              <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-green border border-brand-green shadow-[0_2px_0_#1D6847] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
               <span>Weekly Smart Meal Planner</span>
             </div>
             <div class="flex items-start gap-2.5">
-              <span class="text-emerald-600 font-bold shrink-0">✓</span>
+              <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-green border border-brand-green shadow-[0_2px_0_#1D6847] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
               <span>Smart Grocery Shopping List</span>
             </div>
             <div class="flex items-start gap-2.5">
-              <span class="text-emerald-600 font-bold shrink-0">✓</span>
+              <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-green border border-brand-green shadow-[0_2px_0_#1D6847] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
               <span>100 Foods Before One Tracker</span>
             </div>
             <div class="flex items-start gap-2.5">
-              <span class="text-emerald-600 font-bold shrink-0">✓</span>
+              <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-green border border-brand-green shadow-[0_2px_0_#1D6847] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
               <span>BLW Preparation &amp; Cutting Guides</span>
             </div>
             <div class="flex items-start gap-2.5">
-              <span class="text-emerald-600 font-bold shrink-0">✓</span>
+              <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-green border border-brand-green shadow-[0_2px_0_#1D6847] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
               <span>Allergen Tracking Tools</span>
             </div>
             <div class="flex items-start gap-2.5">
-              <span class="text-emerald-600 font-bold shrink-0">✓</span>
+              <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-green border border-brand-green shadow-[0_2px_0_#1D6847] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
               <span>Freezer-Friendly Meals &amp; Storage Guide</span>
             </div>
             <div class="flex items-start gap-2.5">
-              <span class="text-emerald-600 font-bold shrink-0">✓</span>
+              <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-green border border-brand-green shadow-[0_2px_0_#1D6847] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
               <span>Ingredient Swap Guide</span>
             </div>
             <div class="flex items-start gap-2.5">
-              <span class="text-emerald-600 font-bold shrink-0">✓</span>
+              <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-green border border-brand-green shadow-[0_2px_0_#1D6847] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
               <span>Exclusive Moms' Community Access</span>
             </div>
             <div class="flex items-start gap-2.5">
-              <span class="text-emerald-600 font-bold shrink-0">✓</span>
+              <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-green border border-brand-green shadow-[0_2px_0_#1D6847] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
               <span>Free Monthly Recipes &amp; App Updates Forever</span>
             </div>
             <div class="flex items-start gap-2.5">
-              <span class="text-emerald-600 font-bold shrink-0">✓</span>
+              <span class="w-5 h-5 rounded-md bg-emerald-100 text-brand-green border border-brand-green shadow-[0_2px_0_#1D6847] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
               <span>Multi-Device Access (Phone, Tablet &amp; Desktop)</span>
             </div>
           </div>
         </div>
 
         <!-- Short Offer Explanation -->
-        <div class="p-4 rounded-2xl bg-brand-mint/45 border border-brand-mintBorder text-center mb-6">
+        <div class="p-4 rounded-2xl bg-brand-mint/70 border-2 border-brand-green/40 text-center mb-6">
           <p class="ref-card-desc text-brand-dark font-medium">
             BabyBites keeps growing. Your Lifetime Access includes every new monthly recipe and app update we release, at no additional cost.
           </p>
@@ -1343,7 +1524,7 @@
   <!-- 10. FINAL GUARANTEE DETAILS -->
   <section class="pb-16 px-4 sm:px-6">
     <div class="reveal max-w-2xl mx-auto">
-      <div class="card-lift bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-9 shadow-card border border-amber-200/80 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 text-center sm:text-left relative overflow-hidden">
+      <div class="card-lift card-3d-amber bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-9 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 text-center sm:text-left relative overflow-hidden">
         
         <!-- Subtle top gold accent strip -->
         <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-300 via-brand-green to-amber-300"></div>
@@ -1396,7 +1577,7 @@
       <div class="reveal reveal-delay-1 space-y-4">
         
         <!-- Question 1 -->
-        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="faq-3d-item bg-white rounded-2xl p-5">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>I can find free recipes on Instagram and TikTok. Why should I buy BabyBites?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1407,7 +1588,7 @@
         </div>
 
         <!-- Question 2 -->
-        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="faq-3d-item bg-white rounded-2xl p-5">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>What ages is BabyBites designed for?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1418,7 +1599,7 @@
         </div>
 
         <!-- Question 3 -->
-        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="faq-3d-item bg-white rounded-2xl p-5">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>How does the Smart Pantry Helper work?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1429,7 +1610,7 @@
         </div>
 
         <!-- Question 4 -->
-        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="faq-3d-item bg-white rounded-2xl p-5">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>Do I need prior experience with Baby-Led Weaning (BLW)?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1440,7 +1621,7 @@
         </div>
 
         <!-- Question 5 -->
-        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="faq-3d-item bg-white rounded-2xl p-5">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>I work full time and have very little time to cook. Can BabyBites help?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1451,7 +1632,7 @@
         </div>
 
         <!-- Question 6 -->
-        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="faq-3d-item bg-white rounded-2xl p-5">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>Can I use BabyBites on my phone, tablet, and computer?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1462,7 +1643,7 @@
         </div>
 
         <!-- Question 7 -->
-        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="faq-3d-item bg-white rounded-2xl p-5">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>Do I have to pay monthly or renew my subscription?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1473,7 +1654,7 @@
         </div>
 
         <!-- Question 8 -->
-        <div class="bg-white border border-stone-200 rounded-2xl p-5 hover:border-brand-green/50 transition-colors">
+        <div class="faq-3d-item bg-white rounded-2xl p-5">
           <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left ref-faq-question text-brand-dark focus:outline-none">
             <span>What if BabyBites isn't right for me?</span>
             <span class="faq-icon text-brand-green text-xl transition-transform duration-200 ml-4 font-mono">+</span>
@@ -1538,7 +1719,7 @@
       <span class="font-bold text-lg text-brand-green leading-none">$39.99</span>
       <span class="text-[10px] font-semibold text-emerald-700">one-time</span>
     </div>
-    <a href="https://pay.hotmart.com/Q102665963M?checkoutMode=10" target="_blank" rel="noopener noreferrer" class="bg-brand-green hover:bg-brand-greenHover text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-md whitespace-nowrap shrink-0">
+    <a href="https://pay.hotmart.com/Q102665963M?checkoutMode=10" target="_blank" rel="noopener noreferrer" class="bg-brand-green hover:bg-brand-greenHover text-white px-4 py-2.5 rounded-full font-bold text-xs border-2 border-[#0D3A27] shadow-[0_4px_0_#0D3A27] active:translate-y-0.5 active:shadow-[0_2px_0_#0D3A27] whitespace-nowrap shrink-0 transition-all">
       Get Lifetime Access
     </a>
   </div>
@@ -1673,15 +1854,47 @@
       }, { passive: true });
     }
 
-    // Sticky CTA on scroll
+    // Sticky CTA & Scroll Progress Bar
     window.addEventListener('scroll', () => {
       const stickyCta = document.getElementById('stickyCta');
-      if (window.scrollY > 600) {
-        stickyCta.classList.remove('translate-y-full');
-      } else {
-        stickyCta.classList.add('translate-y-full');
+      if (stickyCta) {
+        if (window.scrollY > 600) {
+          stickyCta.classList.remove('translate-y-full');
+        } else {
+          stickyCta.classList.add('translate-y-full');
+        }
       }
-    });
+      const progress = document.getElementById('scrollProgress');
+      if (progress) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+        progress.style.width = pct + '%';
+      }
+    }, { passive: true });
+
+    // Subtle Interactive 3D Tilt for Phone Mockups (Desktop Pointer Only)
+    (function init3DTilt() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+      document.querySelectorAll('[data-tilt-3d]').forEach(stage => {
+        const frame = stage.querySelector('.tsc-phone-frame, .iphone-frame');
+        if (!frame) return;
+
+        stage.addEventListener('mousemove', (e) => {
+          const rect = stage.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotateY = (x * 10).toFixed(2);
+          const rotateX = (-y * 8).toFixed(2);
+          frame.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(6px)`;
+        });
+
+        stage.addEventListener('mouseleave', () => {
+          frame.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
+        });
+      });
+    })();
 
     // Smooth Scroll Reveal Animations (IntersectionObserver)
     (function initScrollReveal() {
