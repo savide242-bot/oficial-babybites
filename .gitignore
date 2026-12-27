@@ -1,5 +1,6 @@
 # Raw large video
 video mp4.mov
+NOVO VIDEO.mp4
 *.mov
 
 # Reference & temporary extraction files
