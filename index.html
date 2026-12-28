@@ -131,22 +131,20 @@
       align-items: center;
       text-align: center;
       padding: 26px 20px;
-      border-radius: 20px;
-      border: 2px solid #243D32;
-      box-shadow: 0 6px 0 #243D32, 0 14px 24px -8px rgba(36, 61, 50, 0.14);
+      border-radius: 17px;
+      border: 1px solid rgba(33, 139, 98, 0.11);
+      box-shadow: 0 8px 24px -10px rgba(29, 104, 71, 0.08);
     }
     .ref-detail-icon {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 50px;
-      height: 50px;
+      width: 49px;
+      height: 49px;
       margin-bottom: 16px;
-      border-radius: 14px;
+      border-radius: 13px;
       background: #DDF5E6;
-      color: #1D6847;
-      border: 2px solid #1D6847;
-      box-shadow: 0 4px 0 #1D6847;
+      color: #218B62;
       flex-shrink: 0;
     }
     .ref-detail-icon svg {
@@ -339,47 +337,17 @@
       }
     }
 
-    /* 3D Stage & Ambient Depth Halo */
-    .phone-3d-stage {
-      position: relative;
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      perspective: 1100px;
-    }
-    .phone-3d-stage::before {
-      content: "";
-      position: absolute;
-      inset: -14px -22px;
-      border-radius: 48px;
-      background: radial-gradient(circle at 35% 30%, rgba(167, 227, 192, 0.55), rgba(29, 104, 71, 0.12) 55%, transparent 75%);
-      filter: blur(20px);
-      z-index: 0;
-      pointer-events: none;
-      animation: haloBreath 5.5s ease-in-out infinite;
-    }
-    @keyframes haloBreath {
-      0%, 100% { transform: scale(0.98) translateY(0px); opacity: 0.78; }
-      50% { transform: scale(1.03) translateY(-4px); opacity: 1; }
-    }
-
-    /* Reference Video Phone Frame with Tactile 3D Extrusion */
+    /* Reference Video Phone Frame */
     .tsc-phone-frame {
       position: relative;
-      z-index: 1;
       width: 100%;
       max-width: 295px;
       margin: 0 auto;
       padding: 6px;
-      background: linear-gradient(145deg, #2E5242 0%, #243D32 55%, #172A21 100%);
+      background: #243D32;
       border-radius: 34px;
-      border: 2.5px solid #14241D;
-      box-shadow:
-        6px 9px 0 #14241D,
-        0 26px 48px -12px rgba(24, 61, 45, 0.30);
+      box-shadow: 0 18px 45px rgba(36, 61, 50, 0.13), 0 4px 12px rgba(36, 61, 50, 0.07);
       overflow: hidden;
-      transform-style: preserve-3d;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
     }
     .tsc-demo-video {
       display: block;
@@ -391,85 +359,20 @@
       border-radius: 27px;
     }
 
-    /* Community Phone Mockup Frame with Tactile 3D Extrusion */
-    .iphone-frame {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 320px;
-      margin: 0 auto;
-      border-radius: 48px;
-      padding: 11px;
-      background: linear-gradient(145deg, #2C333F 0%, #1E2229 55%, #12151A 100%);
-      border: 2.5px solid #11161D;
-      box-shadow:
-        7px 10px 0 #11161D,
-        0 28px 54px -14px rgba(23, 107, 75, 0.34);
-      transform-style: preserve-3d;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-    }
-    .iphone-screen {
-      position: relative;
-      width: 100%;
-      border-radius: 38px;
-      overflow: hidden;
-      background: #FAF7F2;
-      aspect-ratio: 1080 / 2336;
-    }
-    .iphone-notch {
-      position: absolute;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 90px;
-      height: 24px;
-      background: #000;
-      border-radius: 20px;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding-right: 10px;
-    }
-    .iphone-camera {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #141b2d;
-      box-shadow: inset 0 0 2px #304a7a;
-    }
-
-    /* Chunky Tactile 3D Push-Button CTA + Pulse + Shimmer */
+    /* Clean Trustworthy CTA Button + Subtle Pulse & Shimmer */
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 7px 0 #0D3A27, 0 14px 24px -4px rgba(15, 62, 42, 0.34), 0 0 0 0 rgba(29, 104, 71, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.28); }
-      50% { box-shadow: 0 7px 0 #0D3A27, 0 16px 28px -4px rgba(15, 62, 42, 0.40), 0 0 0 11px rgba(29, 104, 71, 0), inset 0 2px 0 rgba(255, 255, 255, 0.28); }
+      0%, 100% { box-shadow: 0 10px 24px -6px rgba(29, 104, 71, 0.28), 0 0 0 0 rgba(29, 104, 71, 0.30); }
+      50% { box-shadow: 0 10px 24px -6px rgba(29, 104, 71, 0.28), 0 0 0 10px rgba(29, 104, 71, 0); }
     }
     .btn-pulse {
-      background: linear-gradient(180deg, #25875C 0%, #1D6847 65%, #17543A 100%);
-      border: 2px solid #0D3A27;
-      border-radius: 9999px !important;
-      animation: pulseGlow 2.6s infinite;
+      animation: pulseGlow 2.8s infinite;
       position: relative;
       overflow: hidden;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.16s ease !important;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
     .btn-pulse:hover {
       transform: translateY(-2px);
-      filter: brightness(1.06);
-      box-shadow: 0 9px 0 #0D3A27, 0 18px 30px -4px rgba(15, 62, 42, 0.38), inset 0 2px 0 rgba(255, 255, 255, 0.32);
-    }
-    .btn-pulse:active {
-      transform: translateY(5px) !important;
-      box-shadow: 0 2px 0 #0D3A27, 0 6px 12px -4px rgba(15, 62, 42, 0.30), inset 0 2px 0 rgba(255, 255, 255, 0.18) !important;
-    }
-    .btn-pulse span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.2s ease;
-    }
-    .btn-pulse:hover span {
-      transform: translateX(3px);
+      box-shadow: 0 14px 28px -8px rgba(29, 104, 71, 0.36);
     }
 
     /* Sleek diagonal shimmer sweep on CTA buttons */
@@ -484,82 +387,61 @@
       left: 0;
       width: 45%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.20), transparent);
       transform: translateX(-140%) skewX(-20deg);
-      animation: shimmerSweep 4s ease-in-out infinite;
+      animation: shimmerSweep 4.5s ease-in-out infinite;
       pointer-events: none;
     }
 
-    /* Tactile 3D Badges, Pills & Nav Arrows */
+    /* Clean Badges & Carousel Navigation Arrows */
     .badge-3d {
-      border: 2px solid #243D32;
-      box-shadow: 0 4px 0 #243D32;
-    }
-    .badge-3d-dark {
-      background: #1E2E27;
-      color: #FFFFFF;
-      border: 2px solid #0E1813;
-      box-shadow: 0 4px 0 #0E1813;
+      border: 1px solid #D2EAD9;
     }
     .badge-3d-amber {
-      border: 1.5px solid #D97706;
-      box-shadow: 0 3px 0 #D97706;
+      border: 1px solid rgba(252, 211, 77, 0.85);
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.06);
     }
     .arrow-3d {
-      border: 2px solid #243D32 !important;
-      box-shadow: 0 4px 0 #243D32, 0 8px 16px -4px rgba(36, 61, 50, 0.22) !important;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease !important;
+      border: 1px solid #E7E5E4;
+      box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.10);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
     .arrow-3d:hover {
-      transform: translateY(calc(-50% - 2px)) !important;
-      box-shadow: 0 6px 0 #243D32, 0 12px 20px -4px rgba(36, 61, 50, 0.28) !important;
-    }
-    .arrow-3d:active {
-      transform: translateY(calc(-50% + 2px)) !important;
-      box-shadow: 0 2px 0 #243D32 !important;
+      transform: translateY(calc(-50% - 1px));
+      box-shadow: 0 10px 24px -4px rgba(29, 104, 71, 0.16);
     }
 
-    /* Hero load-in 3D spring animations */
+    /* Smooth Hero Load-in Animations */
     @keyframes heroFadeUp {
-      from { opacity: 0; transform: perspective(900px) translateY(24px) rotateX(6deg) scale(0.97); }
-      to { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg) scale(1); }
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .hero-fade-1 { animation: heroFadeUp 0.72s cubic-bezier(0.34, 1.4, 0.64, 1) forwards; }
-    .hero-fade-2 { opacity: 0; animation: heroFadeUp 0.72s cubic-bezier(0.34, 1.4, 0.64, 1) 0.12s forwards; }
-    .hero-fade-3 { opacity: 0; animation: heroFadeUp 0.85s cubic-bezier(0.34, 1.4, 0.64, 1) 0.24s forwards; }
+    .hero-fade-1 { animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .hero-fade-2 { opacity: 0; animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards; }
+    .hero-fade-3 { opacity: 0; animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; }
 
-    /* Scroll reveal 3D spring animations */
+    /* Smooth Scroll Reveal Animations */
     .reveal {
       opacity: 0;
-      transform: perspective(1000px) translateY(28px) rotateX(5deg) scale(0.97);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.34, 1.35, 0.64, 1);
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
     }
     .reveal.is-visible {
       opacity: 1;
-      transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+      transform: translateY(0);
     }
     .reveal-delay-1 { transition-delay: 0.08s; }
     .reveal-delay-2 { transition-delay: 0.16s; }
     .reveal-delay-3 { transition-delay: 0.24s; }
 
-    /* Gentle 3D float effect for seal & ambient accents */
+    /* Gentle float effect for guarantee seal */
     @keyframes floatGentle {
-      0%, 100% { transform: translateY(0px) rotateY(-4deg); }
-      50% { transform: translateY(-7px) rotateY(4deg); }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
     }
     .float-gentle {
       animation: floatGentle 4.8s ease-in-out infinite;
-      transform-style: preserve-3d;
-    }
-
-    @keyframes orbDrift {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(10px, -14px, 0) scale(1.06); }
-    }
-    .ambient-orb {
-      animation: orbDrift 9s ease-in-out infinite;
-      pointer-events: none;
     }
 
     /* Slow ambient rotation for guarantee sunburst ring */
@@ -571,70 +453,60 @@
       animation: spinSlow 28s linear infinite;
     }
 
-    /* Tactile Neo-3D Elevated Card Surfaces */
+    /* Clean Elevated Card Surfaces */
     .card-lift {
-      border: 2px solid #243D32 !important;
-      box-shadow: 0 7px 0 #243D32, 0 18px 32px -12px rgba(36, 61, 50, 0.16);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
-      transform-style: preserve-3d;
+      border: 1px solid rgba(28, 25, 23, 0.08);
+      box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.05), 0 2px 8px -2px rgba(0, 0, 0, 0.03);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
     .card-lift:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 11px 0 #243D32, 0 24px 40px -12px rgba(36, 61, 50, 0.22);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px -10px rgba(29, 104, 71, 0.12);
     }
     .card-3d-red {
-      border: 2px solid #B91C1C !important;
-      box-shadow: 0 7px 0 #B91C1C, 0 16px 28px -12px rgba(185, 28, 28, 0.14) !important;
+      border: 1px solid #FECACA !important;
+      box-shadow: 0 10px 26px -10px rgba(185, 28, 28, 0.07);
     }
     .card-3d-red:hover {
-      box-shadow: 0 11px 0 #B91C1C, 0 22px 34px -12px rgba(185, 28, 28, 0.20) !important;
+      box-shadow: 0 16px 32px -10px rgba(185, 28, 28, 0.12);
     }
     .card-3d-amber {
-      border: 2px solid #B45309 !important;
-      box-shadow: 0 8px 0 #B45309, 0 20px 36px -12px rgba(180, 83, 9, 0.18) !important;
+      border: 1px solid rgba(253, 230, 138, 0.9) !important;
+      box-shadow: 0 12px 30px -10px rgba(180, 83, 9, 0.10);
     }
     .card-3d-amber:hover {
-      box-shadow: 0 12px 0 #B45309, 0 26px 42px -12px rgba(180, 83, 9, 0.24) !important;
+      box-shadow: 0 18px 36px -10px rgba(180, 83, 9, 0.15);
     }
 
     .ref-detail-icon {
-      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+      transition: transform 0.25s ease;
     }
     .ref-detail-card:hover .ref-detail-icon {
-      transform: translateY(-4px) scale(1.08) rotate(-4deg);
-      box-shadow: 0 7px 0 #1D6847;
+      transform: translateY(-2px);
     }
 
-    /* Tactile 3D Pricing Spotlight Card */
+    /* Clean Trustworthy Pricing Card */
     .offer-3d-card {
-      border: 2.5px solid #243D32 !important;
-      box-shadow: 0 10px 0 #243D32, 0 28px 56px -14px rgba(29, 104, 71, 0.24);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-      transform-style: preserve-3d;
+      border: 2px solid #1D6847;
+      box-shadow: 0 22px 50px -14px rgba(29, 104, 71, 0.18), 0 4px 14px -4px rgba(0, 0, 0, 0.05);
+      transition: box-shadow 0.25s ease;
     }
     .offer-3d-ribbon {
-      background: linear-gradient(180deg, #EE7A5D 0%, #E76F51 60%, #D95E40 100%);
-      border-bottom: 2px solid #243D32;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+      background: #E76F51;
     }
     .carousel-3d-img {
-      border: 2px solid #243D32 !important;
-      box-shadow: 0 6px 0 #243D32, 0 14px 26px -10px rgba(24, 61, 45, 0.20);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #carouselWrapper:hover .carousel-3d-img,
-    #reviewsWrapper:hover .carousel-3d-img {
-      transform: translateY(-3px) scale(1.015);
+      border: 1px solid #E7E5E4;
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.10);
     }
 
     .faq-3d-item {
-      border: 2px solid #243D32 !important;
-      box-shadow: 0 5px 0 #243D32;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid #E7E5E4;
+      box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .faq-3d-item:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 7px 0 #243D32;
+      border-color: rgba(29, 104, 71, 0.45);
+      box-shadow: 0 8px 20px -8px rgba(29, 104, 71, 0.09);
     }
 
     /* Top Reading Progress Bar */
@@ -654,7 +526,7 @@
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
       .hero-fade-1, .hero-fade-2, .hero-fade-3 { opacity: 1; animation: none; }
-      .btn-pulse, .btn-pulse::after, .float-gentle, .seal-spin-slow, .ambient-orb, .phone-3d-stage::before { animation: none; }
+      .btn-pulse, .btn-pulse::after, .float-gentle, .seal-spin-slow { animation: none; }
     }
 
     /* Accordion transitions */
@@ -797,12 +669,8 @@
   </aside>
 
   <!-- 2. HERO SECTION -->
-  <section class="relative pt-10 sm:pt-16 pb-16 sm:pb-24 px-4 sm:px-6 overflow-hidden">
-    <!-- Subtle 3D Ambient Depth Orbs -->
-    <div aria-hidden="true" class="ambient-orb absolute -top-16 -left-24 w-72 h-72 rounded-full bg-[#DDF5E6]/75 blur-3xl"></div>
-    <div aria-hidden="true" class="ambient-orb absolute top-40 -right-24 w-80 h-80 rounded-full bg-amber-100/45 blur-3xl" style="animation-delay: -3.5s;"></div>
-
-    <div class="relative z-10 max-w-4xl mx-auto text-center">
+  <section class="pt-10 sm:pt-16 pb-16 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-4xl mx-auto text-center">
 
       <!-- Main Catchy Headline -->
       <h1 class="hero-fade-1 ref-hero-title text-brand-dark mb-5">
@@ -824,25 +692,23 @@
       </div>
 
       <div class="flex justify-center">
-        <!-- Mockup Smartphone (3D Stage + Interactive Tilt) -->
-        <div class="phone-3d-stage" data-tilt-3d>
-          <div class="tsc-phone-frame">
-            <video 
-              id="appDemoVideo"
-              class="tsc-demo-video" 
-              src="babybites-demo.mp4?v=2" 
-              autoplay 
-              loop 
-              muted 
-              playsinline
-              controls
-              preload="metadata"
-              poster="assets/video_poster.jpg"
-              aria-label="BabyBites App Live Walkthrough"
-            >
-              Your browser does not support HTML5 video.
-            </video>
-          </div>
+        <!-- Mockup Smartphone -->
+        <div class="tsc-phone-frame">
+          <video 
+            id="appDemoVideo"
+            class="tsc-demo-video" 
+            src="babybites-demo.mp4?v=2" 
+            autoplay 
+            loop 
+            muted 
+            playsinline
+            controls
+            preload="metadata"
+            poster="assets/video_poster.jpg"
+            aria-label="BabyBites App Live Walkthrough"
+          >
+            Your browser does not support HTML5 video.
+          </video>
         </div>
       </div>
 
@@ -880,7 +746,7 @@
         <!-- Left Column: The Old Way -->
         <div class="reveal reveal-delay-1 card-lift card-3d-red bg-red-50/80 rounded-3xl p-6 sm:p-8">
           <div class="flex items-center gap-3 mb-5">
-            <span class="w-10 h-10 rounded-2xl bg-red-100 text-red-600 border-2 border-red-600 shadow-[0_3px_0_#DC2626] flex items-center justify-center text-xl font-bold">✕</span>
+            <span class="w-10 h-10 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-xl font-bold">✕</span>
             <h3 class="ref-card-title-lg text-red-950">The Old Way</h3>
           </div>
           <ul class="space-y-4 ref-list-item text-red-900/80">
@@ -906,7 +772,7 @@
         <!-- Right Column: The BabyBites Way -->
         <div class="reveal reveal-delay-2 card-lift bg-brand-mint/70 rounded-3xl p-6 sm:p-8">
           <div class="flex items-center gap-3 mb-5">
-            <span class="w-10 h-10 rounded-2xl bg-brand-green text-white border-2 border-[#0D3A27] shadow-[0_3px_0_#0D3A27] flex items-center justify-center text-xl font-bold">✓</span>
+            <span class="w-10 h-10 rounded-2xl bg-brand-green text-white flex items-center justify-center text-xl font-bold">✓</span>
             <h3 class="ref-card-title-lg text-brand-greenDark">The BabyBites Way</h3>
           </div>
           <ul class="space-y-4 ref-list-item text-brand-dark">
@@ -1198,7 +1064,7 @@
         <!-- 3 Structured Support Cards -->
         <div class="grid sm:grid-cols-3 gap-3.5 mt-8 text-left">
           <div class="p-4 rounded-2xl bg-[#F4FBF7] border border-brand-mintBorder flex items-start gap-3">
-            <span class="w-9 h-9 rounded-xl bg-[#DDF5E6] text-brand-green border border-brand-green shadow-[0_3px_0_#1D6847] flex items-center justify-center shrink-0">
+            <span class="w-9 h-9 rounded-xl bg-[#DDF5E6] text-brand-green flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
             </span>
             <div>
@@ -1208,7 +1074,7 @@
           </div>
 
           <div class="p-4 rounded-2xl bg-[#F4FBF7] border border-brand-mintBorder flex items-start gap-3">
-            <span class="w-9 h-9 rounded-xl bg-[#DDF5E6] text-brand-green border border-brand-green shadow-[0_3px_0_#1D6847] flex items-center justify-center shrink-0">
+            <span class="w-9 h-9 rounded-xl bg-[#DDF5E6] text-brand-green flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
             </span>
             <div>
@@ -1218,7 +1084,7 @@
           </div>
 
           <div class="p-4 rounded-2xl bg-[#F4FBF7] border border-brand-mintBorder flex items-start gap-3">
-            <span class="w-9 h-9 rounded-xl bg-[#DDF5E6] text-brand-green border border-brand-green shadow-[0_3px_0_#1D6847] flex items-center justify-center shrink-0">
+            <span class="w-9 h-9 rounded-xl bg-[#DDF5E6] text-brand-green flex items-center justify-center shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             </span>
             <div>
@@ -1612,7 +1478,7 @@
         <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto">
           <a
             href="mailto:emily.harter1@outlook.com?subject=Questions%20about%20BabyBites"
-            class="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-brand-mint hover:bg-[#D2EAD9] text-brand-greenDark font-bold text-xs sm:text-sm px-4 py-3 rounded-full border-2 border-[#243D32] shadow-[0_4px_0_#243D32] active:translate-y-0.5 active:shadow-[0_2px_0_#243D32] transition-all whitespace-nowrap"
+            class="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-brand-mint hover:bg-[#D2EAD9] text-brand-greenDark font-bold text-xs sm:text-sm px-4 py-3 rounded-full border border-brand-mintBorder transition-colors whitespace-nowrap"
           >
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             <span>emily.harter1@outlook.com</span>
@@ -1622,7 +1488,7 @@
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with Emily on WhatsApp"
-            class="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-full border-2 border-[#125B30] shadow-[0_4px_0_#125B30] active:translate-y-0.5 active:shadow-[0_2px_0_#125B30] transition-all whitespace-nowrap"
+            class="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-full shadow-sm transition-colors whitespace-nowrap"
           >
             <svg class="w-5 h-5 shrink-0 fill-current" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.72 5.42 2.08 7.78L.38 31.6l8.04-2.11A15.44 15.44 0 0016 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.34c-2.4 0-4.76-.64-6.82-1.86l-.49-.29-4.77 1.25 1.27-4.65-.32-.5A12.82 12.82 0 013.16 16C3.16 8.92 8.92 3.16 16 3.16S28.84 8.92 28.84 16 23.08 28.84 16 28.84zm7.04-9.62c-.39-.19-2.29-1.13-2.64-1.26-.35-.13-.61-.19-.87.19-.26.39-.99 1.26-1.22 1.52-.22.26-.45.29-.84.1-.39-.19-1.63-.6-3.11-1.92-1.15-1.03-1.93-2.3-2.15-2.69-.23-.39-.02-.6.17-.79.17-.17.39-.45.58-.68.19-.22.26-.39.39-.65.13-.26.06-.49-.03-.68-.1-.19-.87-2.1-1.19-2.88-.31-.75-.63-.65-.87-.66h-.74c-.26 0-.68.1-1.03.49-.35.39-1.35 1.32-1.35 3.22s1.38 3.74 1.58 4c.19.26 2.72 4.15 6.59 5.82.92.4 1.64.64 2.2.82.92.29 1.76.25 2.42.15.74-.11 2.29-.94 2.61-1.84.32-.91.32-1.68.22-1.84-.1-.16-.35-.26-.74-.45z"/></svg>
             <span>WhatsApp Support</span>
@@ -1687,7 +1553,7 @@
     rel="noopener noreferrer"
     aria-label="Chat with Emily on WhatsApp"
     title="Questions? Chat with Emily on WhatsApp"
-    class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white border-2 border-[#125B30] shadow-[0_5px_0_#125B30,0_14px_24px_rgba(18,91,48,0.28)] hover:-translate-y-0.5 active:translate-y-1 active:shadow-[0_2px_0_#125B30] flex items-center justify-center transition-all"
+    class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-40 w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-lg hover:-translate-y-0.5 flex items-center justify-center transition-all"
   >
     <svg class="w-7 h-7 fill-current" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.72 5.42 2.08 7.78L.38 31.6l8.04-2.11A15.44 15.44 0 0016 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.34c-2.4 0-4.76-.64-6.82-1.86l-.49-.29-4.77 1.25 1.27-4.65-.32-.5A12.82 12.82 0 013.16 16C3.16 8.92 8.92 3.16 16 3.16S28.84 8.92 28.84 16 23.08 28.84 16 28.84zm7.04-9.62c-.39-.19-2.29-1.13-2.64-1.26-.35-.13-.61-.19-.87.19-.26.39-.99 1.26-1.22 1.52-.22.26-.45.29-.84.1-.39-.19-1.63-.6-3.11-1.92-1.15-1.03-1.93-2.3-2.15-2.69-.23-.39-.02-.6.17-.79.17-.17.39-.45.58-.68.19-.22.26-.39.39-.65.13-.26.06-.49-.03-.68-.1-.19-.87-2.1-1.19-2.88-.31-.75-.63-.65-.87-.66h-.74c-.26 0-.68.1-1.03.49-.35.39-1.35 1.32-1.35 3.22s1.38 3.74 1.58 4c.19.26 2.72 4.15 6.59 5.82.92.4 1.64.64 2.2.82.92.29 1.76.25 2.42.15.74-.11 2.29-.94 2.61-1.84.32-.91.32-1.68.22-1.84-.1-.16-.35-.26-.74-.45z"/></svg>
   </a>
@@ -1699,7 +1565,7 @@
       <span class="font-bold text-lg text-brand-green leading-none">$39.99</span>
       <span class="text-[10px] font-semibold text-emerald-700">one-time</span>
     </div>
-    <a href="https://pay.hotmart.com/Q102665963M?checkoutMode=10" target="_blank" rel="noopener noreferrer" class="bg-brand-green hover:bg-brand-greenHover text-white px-4 py-2.5 rounded-full font-bold text-xs border-2 border-[#0D3A27] shadow-[0_4px_0_#0D3A27] active:translate-y-0.5 active:shadow-[0_2px_0_#0D3A27] whitespace-nowrap shrink-0 transition-all">
+    <a href="https://pay.hotmart.com/Q102665963M?checkoutMode=10" target="_blank" rel="noopener noreferrer" class="bg-brand-green hover:bg-brand-greenHover text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-md whitespace-nowrap shrink-0 transition-colors">
       Get Lifetime Access
     </a>
   </div>
@@ -1851,30 +1717,6 @@
         progress.style.width = pct + '%';
       }
     }, { passive: true });
-
-    // Subtle Interactive 3D Tilt for Phone Mockups (Desktop Pointer Only)
-    (function init3DTilt() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-
-      document.querySelectorAll('[data-tilt-3d]').forEach(stage => {
-        const frame = stage.querySelector('.tsc-phone-frame, .iphone-frame');
-        if (!frame) return;
-
-        stage.addEventListener('mousemove', (e) => {
-          const rect = stage.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          const rotateY = (x * 10).toFixed(2);
-          const rotateX = (-y * 8).toFixed(2);
-          frame.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(6px)`;
-        });
-
-        stage.addEventListener('mouseleave', () => {
-          frame.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
-        });
-      });
-    })();
 
     // Smooth Scroll Reveal Animations (IntersectionObserver)
     (function initScrollReveal() {
