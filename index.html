@@ -694,21 +694,38 @@
       <div class="flex justify-center">
         <!-- Mockup Smartphone -->
         <div class="tsc-phone-frame">
-          <video 
-            id="appDemoVideo"
-            class="tsc-demo-video" 
-            src="babybites-demo.mp4?v=2" 
-            autoplay 
-            loop 
-            muted 
-            playsinline
-            controls
-            preload="metadata"
-            poster="assets/video_poster.jpg"
-            aria-label="BabyBites App Live Walkthrough"
-          >
-            Your browser does not support HTML5 video.
-          </video>
+          <div class="relative overflow-hidden rounded-[27px] bg-[#101810]">
+            <video 
+              id="appDemoVideo"
+              class="tsc-demo-video" 
+              src="babybites-demo.mp4?v=2" 
+              loop 
+              playsinline
+              preload="metadata"
+              poster="assets/video_poster.jpg"
+              aria-label="BabyBites App Live Walkthrough"
+            >
+              Your browser does not support HTML5 video.
+            </video>
+
+            <!-- Click-to-Play Overlay (No Autoplay) -->
+            <button
+              type="button"
+              id="videoStartOverlay"
+              onclick="startDemoVideo()"
+              class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3.5 bg-black/45 hover:bg-black/35 transition-colors px-5 text-center cursor-pointer focus:outline-none group"
+              aria-label="Press play to see how easy it is to use BabyBites"
+            >
+              <span class="w-16 h-16 rounded-full bg-brand-green group-hover:bg-brand-greenHover text-white flex items-center justify-center shadow-xl ring-4 ring-white/30 group-hover:scale-105 transition-transform">
+                <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M6.3 4.84A1.5 1.5 0 018.56 3.55l8.1 5.16a1.5 1.5 0 010 2.58l-8.1 5.16A1.5 1.5 0 016.3 15.16V4.84z"/>
+                </svg>
+              </span>
+              <span class="bg-white/95 text-brand-dark text-[12.5px] sm:text-[13px] font-bold leading-snug px-4 py-2.5 rounded-2xl shadow-lg max-w-[230px]">
+                Press play to see how easy it is to use BabyBites
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1698,6 +1715,16 @@
           prevReviewSlide();
         }
       }, { passive: true });
+    }
+
+    // Click-to-Play Demo Video (no autoplay)
+    function startDemoVideo() {
+      const video = document.getElementById('appDemoVideo');
+      const overlay = document.getElementById('videoStartOverlay');
+      if (!video) return;
+      if (overlay) overlay.classList.add('hidden');
+      video.controls = true;
+      video.play();
     }
 
     // Sticky CTA & Scroll Progress Bar
